@@ -762,12 +762,25 @@ function xBox(e){
   return h("div",{class:"xpost"}, h("blockquote",{class:"twitter-tweet","data-dnt":"true","data-lang":"ja","data-theme":dark?"dark":"light"},
     h("a",{href:e.url.replace("https://x.com/","https://twitter.com/"),target:"_blank",rel:"noopener"},e.title+" の投稿を見る")));
 }
+let igScript = null;
+function loadIG(){
+  if (window.instgrm && instgrm.Embeds) { instgrm.Embeds.process(); return; }
+  if (igScript) return;
+  igScript = document.createElement("script"); igScript.async = true; igScript.src = "https://www.instagram.com/embed.js";
+  igScript.onload = () => window.instgrm && instgrm.Embeds.process();
+  document.head.append(igScript);
+}
+function igBox(e){
+  const url = e.url.split("?")[0];
+  return h("div",{class:"xpost"}, h("blockquote",{class:"instagram-media","data-instgrm-permalink":url,"data-instgrm-version":"14",style:"margin:0;max-width:540px;width:100%"},
+    h("a",{href:url,target:"_blank",rel:"noopener"},(e.title||"お店の公式Instagram")+" の投稿を見る")));
+}
 function mediaBlock(s){
   const es = s.embeds || [];
   if (!es.length) return null;
   return h("section",{class:"media","aria-label":"公式の動画・投稿"},
     h("h4",null,"OFFICIAL MEDIA"),
-    ...es.map(e => e.type === "youtube" ? ytBox(e) : e.type === "x" ? xBox(e) : null),
+    ...es.map(e => e.type === "youtube" ? ytBox(e) : e.type === "x" ? xBox(e) : e.type === "instagram" ? igBox(e) : null),
     h("p",{class:"vnote"},"公式の動画・投稿を埋め込みで表示しています。"));
 }
 function wantedLine(s){
@@ -816,6 +829,7 @@ function renderSheet(pop){
   if (!TOAST_EL.isConnected) sheet.append(TOAST_EL);  /* keep a visible toast when the page re-renders */
   if (pop) sheet.querySelector(".stamp").classList.add("pop");
   if ((s.embeds||[]).some(e=>e.type==="x")) loadX(sheet);
+  if ((s.embeds||[]).some(e=>e.type==="instagram")) loadIG();
 }
 /* ---------- swipe between spots ---------- */
 const HINT_KEY = "mazzel-seichi:swipehint";
