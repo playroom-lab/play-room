@@ -349,7 +349,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #8051bd;outline-offset:2p
   <div class="ov result" id="result" hidden></div>
 </div>
 
-<script src="../assets/share.js"></script>
+<script src="../assets/share.js?v=20261129s"></script>
 <script>
 (function(){
 const START=21*60+34, LAST=23*60+12, SPEED=10000, DIST=2400, PLAZA=380, SWAP_DL=22*60+35;
@@ -1253,8 +1253,11 @@ function end(kind){
     $("again").onclick=showIntro;
     const R={kind,no,got,ending:ENDNAME[kind],text:fill(ENDS[kind]),time:fmt(Math.min(S.t,LAST)),where:where(),yoin:S.yoin,okSwap,okTrain,okBat,cards:S.cards,title:title(),oshi:S.oshi,talk:S.m.talk,photo:S.m.photo,chased:S.m.chased,bat:S.bat};
     let blobP=makeResultImage(R).catch(()=>null);
-    $("saveImg").onclick=()=>window.PRshare?PRshare.open({make:()=>blobP,name:"live-kaeri-result.png",title:"ライブ帰りシミュレーター",
-      text:`【ライブ帰りシミュレーター】${R.ending}で帰りました。 #ライブ帰りシミュレーター #PLAYROOM`,url:"https://playroom-lab.github.io/play-room/live-kaeri/"}):saveResult(blobP);
+    const shareO={make:()=>blobP.then(b=>{if(!b)throw new Error("image");return b}),name:"live-kaeri-result.png",title:"ライブ帰りシミュレーター",
+      text:`【ライブ帰りシミュレーター】${R.ending}で帰りました。 #ライブ帰りシミュレーター #PLAYROOM`,url:"https://playroom-lab.github.io/play-room/live-kaeri/"};
+    /* 推し当てと同じ形：結果画面にそのままシェアのボタンを置く（画像はもう作り始めている） */
+    if(window.PRshare&&PRshare.mount) PRshare.mount($("saveImg"),shareO);
+    else $("saveImg").onclick=()=>window.PRshare?PRshare.open(shareO):saveResult(blobP);
   };
   if(kind==="dead"){const el=$("osd");el.hidden=false;el.className="ov dead";el.innerHTML="";setTimeout(()=>{el.hidden=true;el.className="ov osd";go()},1600)}
   else go();

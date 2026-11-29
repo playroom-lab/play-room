@@ -42,6 +42,8 @@ var designs = [
   { id: "idcard", label: "証明写真", hint: "プロフィール登録シート風のドキュメントデザイン" }
 ];
 
+/* シェア用の画像は裏で先に作っておく（押したらすぐシェアできるように）。中身は makeResultBlob */
+var sharePrep = window.PRshare && PRshare.prepare ? PRshare.prepare(function () { return makeResultBlob(); }) : null;
 var IMAGE_COUNT = 20;
 var IMAGE_ORDER_DESCENDING = true;
 var SCALE_MIN = 100, SCALE_MAX = 300;
@@ -710,6 +712,7 @@ function loadCanvasImage(src) {
 var previewToken = 0;
 var previewQueued = false;
 function schedulePreview() {
+  if (sharePrep) sharePrep.invalidate(1200);   // 変更があったら、シェア用の画像を裏で作り直す
   if (previewQueued) return;
   previewQueued = true;
   window.requestAnimationFrame(function () {
@@ -1284,17 +1287,18 @@ function canvasToBlob(canvas) {
   });
 }
 
+function makeResultBlob() {
+  return createResultCanvas().then(function (canvas) {
+    return new Promise(function (resolve, reject) {
+      canvas.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error("Blob creation failed")); }, "image/png");
+    });
+  });
+}
 function saveResultImage() {
   if (!window.PRshare) return;
   var name = getCurrentMember().name;
   PRshare.open({
-    make: function () {
-      return createResultCanvas().then(function (canvas) {
-        return new Promise(function (resolve, reject) {
-          canvas.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error("Blob creation failed")); }, "image/png");
-        });
-      });
-    },
+    make: function () { return sharePrep ? sharePrep.get() : makeResultBlob(); },
     name: "oshi-visual-6-" + currentDesignId + ".png",
     title: "推しビジュ6選",
     text: name + "の推しビジュ6選を作ったよ #推しビジュ6選 #PLAYROOM",

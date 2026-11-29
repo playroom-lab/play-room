@@ -144,3 +144,7 @@ main{gap:24px}.sec{gap:14px;background:white;border:1.5px solid var(--pencil);bo
 .credit{padding:22px 0 8px;margin:6px 0 0;border-top:1px dashed var(--line);font-size:.8125rem;line-height:1.8}.credit>span{font-size:.75rem;letter-spacing:.05em}
 :focus-visible{outline:3px solid #8051bd;outline-offset:4px}
 @media(max-width:420px){body{padding-inline:16px}.wrap{gap:20px}.room-nav{padding:17px 0;gap:10px;font-size:.8125rem}.sec,.guide{padding:18px 14px}.members{gap:11px 8px}.mcard span{font-size:.6875rem}.lede{font-size:.875rem}.grid4,.grid2{gap:12px}.poster{padding:18px 12px}.rest{gap:7px}.rest small{font-size:.625rem}.btns{gap:12px}.btn{font-size:.875rem}.boxcard small{font-size:.8125rem}}
+
+/* 結果画面：シェア欄の下のボタン。3つ目（他の遊び）は横いっぱいに */
+.btns>a:last-child:nth-child(odd){grid-column:1/-1}
+#shareSlot+.btns,.prs-inline+.btns{margin-top:4px}

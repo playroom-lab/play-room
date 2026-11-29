@@ -219,20 +219,40 @@ function renderResult() {
     <div class="foot"><span>PLAY ROOM ・ Outfit選手権</span><span>${today()}</span></div>
   </div>
   <p class="hint">この結果を1枚の画像にして、保存・シェアできます</p>
+  <div id="shareSlot"></div>
   <div class="btns">
-    <button class="btn" id="save">画像で保存・シェア</button>
     <button class="btn ghost" id="again">もう一回</button>
     <button class="btn ghost" id="home">${S.mode === 'box' ? '推しメンで選ぶ' : 'ほかのメンバーで'}</button>
     <a class="btn ghost" href="../">他の遊びも見てみる</a>
   </div>`;
-  $('save').onclick = saveImage;
+  mountShare();
   $('again').onclick = () => S.mode === 'box' ? startBox() : startMember(S.member);
   $('home').onclick = () => go({ screen: 'home' }, false);
 }
 function today() { const d = new Date(); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; }
 
 /* ---------- share ---------- */
-function shareText() { return `【Outfit選手権】${resultTitle()}の好きな衣装TOP5が決まりました！ #Outfit選手権 #PLAYROOM`; }
+const SHARE_URL = 'https://playroom-lab.github.io/play-room/outfit/';
+/* 投稿文。衣装名がわかる順位は「1位 衣装名」で並べる（../assets/costumes.js の名簿）。
+   正式な名前で280を超えたら短い名前、それでも超えたら1位だけ、それでもだめなら衣装名なし */
+function shareText() {
+  const n = S.ranked.length, tags = '#Outfit選手権 #PLAYROOM';
+  const plain = `【Outfit選手権】${resultTitle()}の好きな衣装TOP${n}が決まりました！ ${tags}`;
+  if (!window.PRcostume || !window.PRtweetFits) return plain;
+  const head = `【Outfit選手権】${resultTitle()}の好きな衣装TOP${n}！`;
+  const line = (s, i, kind) => {
+    const c = PRcostume(s.n, kind), who = S.mode === 'box' ? M(s.m).name : '';
+    return c ? `${i + 1}位 ${who ? who + ' ' : ''}${c}` : '';
+  };
+  if (!S.ranked.some(s => PRcostume(s.n, 'full'))) return plain;
+  for (const kind of ['full', 'short']) {
+    const t = [head, ...S.ranked.map((s, i) => line(s, i, kind)).filter(Boolean), tags].join('\n');
+    if (PRtweetFits(t, SHARE_URL)) return t;
+  }
+  const first = line(S.ranked[0], 0, 'short');
+  if (first) { const t = [head, first, tags].join('\n'); if (PRtweetFits(t, SHARE_URL)) return t; }
+  return plain;
+}
 function loadImg(u) {
   return loadImg1(PRfast(u, 1080)).catch(() => loadImg1(u));
 }
@@ -280,14 +300,20 @@ async function drawResult() {
   x.textAlign = 'right'; x.fillText(today(), sx + sw - 40, sy + sh - 34);
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
-function saveImage() {
-  PRshare.open({
+function shareOpts() {
+  return {
     make: drawResult,
     name: `outfit-top5-${S.mode === 'box' ? 'mazzel' : S.member}.png`,
     title: 'Outfit選手権',
     text: shareText(),
-    url: 'https://playroom-lab.github.io/play-room/outfit/'
-  });
+    url: SHARE_URL
+  };
+}
+/* 推し当てと同じ形：結果が出たらすぐ画像を作り始めて、結果画面にシェアのボタンを置く */
+function mountShare() {
+  const slot = $('shareSlot'); if (!slot) return;
+  if (window.PRshare && PRshare.mount) PRshare.mount(slot, shareOpts());
+  else { slot.outerHTML = '<div class="btns"><button class="btn" id="save">画像で保存・シェア</button></div>'; $('save').onclick = () => window.PRshare && PRshare.open(shareOpts()); }
 }
 let tt;
 function toast(t) {

@@ -171,7 +171,8 @@
 </div>
 
 <script src="../assets/fast-img.js"></script>
-<script src="../assets/share.js"></script>
+<script src="../assets/share.js?v=20261129s"></script>
+<script src="../assets/costumes.js?v=20261129s"></script>
 <script>
 var SHEET_W = 420, THUMB_W = 180; // 画面の写真サイズ(初回描画より前に決めておく)
 /* =====================================================================
@@ -319,6 +320,7 @@ function updateCellImage(index) {
     setImg(img, srcFor(index), SHEET_W);
     img.style.objectPosition = objectPositionFor(selection[index]);
   }
+  if (prep) prep.invalidate();   // 選び直したら、シェア用の画像を裏で作り直す
 }
 
 /* ---------- ピッカー ---------- */
@@ -550,14 +552,46 @@ async function createSheetCanvas() {
 }
 
 /* ---------- 保存・シェア(共通の画像シート ../assets/share.js) ---------- */
+/* 画像は裏で先に作っておく（押したらすぐシェアできるように） */
+var prep = window.PRshare && PRshare.prepare ? PRshare.prepare(function () { return createSheetCanvas().then(canvasToBlob); }) : null;
+if (prep) prep.invalidate(1500);
 function saveImage() {
   PRshare.open({
-    make: function () { return createSheetCanvas().then(canvasToBlob); },
+    make: function () { return prep ? prep.get() : createSheetCanvas().then(canvasToBlob); },
     name: "mazzel-best-visual-9-performance.png",
     title: "最強9マス パフォ衣装",
-    text: "MAZZELの最強9マス（パフォ衣装編）を作ったよ #最強9マス #PLAYROOM",
-    url: "https://playroom-lab.github.io/play-room/best9-performance/"
+    text: shareText(),
+    url: SHARE_URL
   });
+}
+
+/* 投稿文。8人それぞれ選んだ衣装の名前を並べる（../assets/costumes.js の名簿）。
+   同じ衣装を選んだ人は「KAIRYU・RAN 衣装名」と1行にまとめる。
+   正式な名前で280を超えたら短い名前、それでも超えたら衣装名なしのいつもの文 */
+var SHARE_URL = "https://playroom-lab.github.io/play-room/best9-performance/";
+function shareText() {
+  var tags = "#最強9マス #PLAYROOM";
+  var plain = "MAZZELの最強9マス（パフォ衣装編）を作ったよ " + tags;
+  if (!window.PRcostume || !window.PRtweetFits) return plain;
+  var picks = [];
+  cells.forEach(function (cell, i) {
+    if (cell.member === "group" || typeof selection[i] !== "number") return;
+    picks.push({ name: cell.name, key: "p" + String(selection[i]).padStart(2, "0") });
+  });
+  if (!picks.some(function (p) { return PRcostume(p.key, "full"); })) return plain;
+  var kinds = ["full", "short"];
+  for (var k = 0; k < kinds.length; k++) {
+    var groups = [], byName = {};
+    picks.forEach(function (p) {
+      var c = PRcostume(p.key, kinds[k]); if (!c) return;
+      if (!byName[c]) { byName[c] = { c: c, who: [] }; groups.push(byName[c]); }
+      byName[c].who.push(p.name);
+    });
+    var lines = groups.map(function (g) { return (g.who.length === picks.length && picks.length > 1 ? "全員" : g.who.join("・")) + " " + g.c; });
+    var t = ["【最強9マス パフォ衣装編】"].concat(lines, [tags]).join("\n");
+    if (PRtweetFits(t, SHARE_URL)) return t;
+  }
+  return plain;
 }
 
 function setStatus(message, ok) {
