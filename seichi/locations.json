@@ -77,10 +77,10 @@
         "北鎌倉駅から徒歩約15分"
       ]
     },
-    "photoPath": "photos/kenchoji/01.jpg",
-    "photoCredit": "Wikimedia Commons（建長寺外観）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/Category:Kench%C5%8D-ji",
-    "photoThumb": "photos/kenchoji/thumb.jpg"
+    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Kenchoji_Gate.jpg?width=1280",
+    "photoCredit": "Tarourashima／パブリックドメイン（Wikimedia Commons）",
+    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Kenchoji_Gate.jpg",
+    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kenchoji_Gate.jpg?width=500"
   },
   {
     "id": "yokohama-osanbashi",
@@ -112,8 +112,8 @@
       ]
     },
     "photoPath": "photos/yokohama-osanbashi/01.jpg",
-    "photoCredit": "Wikimedia Commons（大さん橋／Touchロケ。公式BTSは人物寄り）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Osanbashi_Yokohama",
+    "photoCredit": "Matthide127／CC0（Wikimedia Commons）",
+    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:20250102_Osanbashi_Pier%2C_Osanbashi_Pier_Building_night_204558.jpg",
     "photoThumb": "photos/yokohama-osanbashi/thumb.jpg"
   },
   {
@@ -144,7 +144,7 @@
       ]
     },
     "photoPath": "photos/pacifico-yokohama/01.jpg",
-    "photoCredit": "Wikimedia Commons（パシフィコ横浜外観。MUZEUM Vol.2は未開催のため会場公式写真なし）",
+    "photoCredit": "Tokumeigakarinoaoshima／CC BY-SA 4.0（Wikimedia Commons）",
     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Pacifico_Yokohama.jpg",
     "photoThumb": "photos/pacifico-yokohama/thumb.jpg"
   },
@@ -179,8 +179,8 @@
       ]
     },
     "photoPath": "photos/restaurant-luke/01.jpg",
-    "photoCredit": "Wikimedia Commons（聖路加ガーデン／LUKE周辺。公式BTSは人物寄り）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Luke%27s_Garden_buildings_(14039650391).jpg",
+    "photoCredit": "Guilhem Vellut／CC BY 2.0（Wikimedia Commons）",
+    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Luke%27s_Garden_buildings_%2814039650391%29.jpg",
     "photoThumb": "photos/restaurant-luke/thumb.jpg"
   },
   {
@@ -385,7 +385,7 @@
       ]
     },
     "photoPath": "photos/zepp-haneda/01.jpg",
-    "photoCredit": "Wikimedia Commons（Zepp Haneda外観）",
+    "photoCredit": "きりしまゆうき／CC BY-SA 4.0（Wikimedia Commons）",
     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Zepp_Haneda.jpg",
     "photoThumb": "photos/zepp-haneda/thumb.jpg"
   },
@@ -420,8 +420,8 @@
       ]
     },
     "photoPath": "photos/lockheart-castle/01.jpg",
-    "photoCredit": "Wikimedia Commons（ロックハート城／MAZQUERADE）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Lockheart_Castle.jpg",
+    "photoCredit": "Mukasora／CC BY-SA 3.0（Wikimedia Commons）",
+    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Marble_Village_Lockheart_Castle%2C_Lockheart_Castle_front_exterior.jpg",
     "photoThumb": "photos/lockheart-castle/thumb.jpg"
   },
   {
@@ -567,10 +567,10 @@
         "直売所は営業時間内に。駐車は有料駐車場へ"
       ]
     },
-    "photoPath": "photos/jogashima-area/01.jpg",
-    "photoCredit": "Wikimedia Commons（城ヶ島）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Jogashima.jpg",
-    "photoThumb": "photos/jogashima-area/thumb.jpg",
+    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/250429_Jogashima_Lighthouse_03.jpg?width=1280",
+    "photoCredit": "Aspere／CC0（Wikimedia Commons）",
+    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:250429_Jogashima_Lighthouse_03.jpg",
+    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/250429_Jogashima_Lighthouse_03.jpg?width=500",
     "embeds": [
       {
         "type": "x",
@@ -690,7 +690,7 @@
       ]
     },
     "photoPath": "photos/shiokaze-park/01.jpg",
-    "photoCredit": "Wikimedia Commons（潮風公園・ドラマ明確カット未発見）",
+    "photoCredit": "RynseOut／CC BY 2.0（Wikimedia Commons）",
     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Shiokaze_Park_Japan.jpg",
     "photoThumb": "photos/shiokaze-park/thumb.jpg"
   },
@@ -934,7 +934,7 @@
       ]
     },
     "photoPath": "photos/tsurugisaki-lighthouse/01.jpg",
-    "photoCredit": "Wikimedia Commons（剱埼灯台・アオショー予告に灯台明確カットなし）",
+    "photoCredit": "Aspere／CC0（Wikimedia Commons）",
     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:250429_Tsurugisaki_Lighthouse_12.jpg",
     "photoThumb": "photos/tsurugisaki-lighthouse/thumb.jpg"
   },
@@ -1057,7 +1057,7 @@
       ]
     },
     "photoPath": "photos/konosu-motearakawa-sakura/01.jpg",
-    "photoCredit": "Wikimedia Commons（鴻巣・元荒川の桜並木）",
+    "photoCredit": "京浜にけ／CC BY-SA 3.0（Wikimedia Commons）",
     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Konosu_Motoara_River_Cherry_Trees_1.JPG",
     "photoThumb": "photos/konosu-motearakawa-sakura/thumb.jpg"
   },
@@ -1291,8 +1291,8 @@
       ]
     },
     "photoPath": "photos/pattaya-thailand/01.jpg",
-    "photoCredit": "Wikimedia Commons（パタヤ海岸／写真集ロケ一帯）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Pattaya_Beach,_Beach_Road,_Thailand.jpg",
+    "photoCredit": "Vyacheslav Argenberg／CC BY 4.0（Wikimedia Commons）",
+    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Pattaya_Beach%2C_Beach_Road%2C_Thailand.jpg",
     "photoThumb": "photos/pattaya-thailand/thumb.jpg"
   },
   {
@@ -1726,7 +1726,7 @@
       ]
     },
     "photoPath": "photos/yoyogi-national-gymnasium/01.jpg",
-    "photoCredit": "Wikimedia Commons（国立代々木競技場 第一体育館外観）",
+    "photoCredit": "Arne Müseler／CC BY-SA 3.0 DE（Wikimedia Commons）",
     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Kokuritsu_Yoyogi_Ky%C5%8Dgij%C5%8D_1.jpg",
     "photoThumb": "photos/yoyogi-national-gymnasium/thumb.jpg"
   },
@@ -1820,8 +1820,8 @@
       ]
     },
     "photoPath": "photos/tenjinbashisuji-shotengai/01.jpg",
-    "photoCredit": "Wikimedia Commons（天神橋筋商店街）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Tenjinbashisuji_shotengai_%E5%A4%A9%E7%A5%9E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97_(52554982008).jpg",
+    "photoCredit": "nakashi／CC BY-SA 2.0（Wikimedia Commons）",
+    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Tenjinbashisuji_shotengai_%E5%A4%A9%E7%A5%9E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97_%2852554982008%29.jpg",
     "photoThumb": "photos/tenjinbashisuji-shotengai/thumb.jpg"
   },
   {
@@ -1855,7 +1855,7 @@
       ]
     },
     "photoPath": "photos/kantele-ogimachi-park/01.jpg",
-    "photoCredit": "Wikimedia Commons（扇町公園から見える関西テレビ）",
+    "photoCredit": "iloverjoa／CC BY 3.0（Wikimedia Commons）",
     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%89%87%E7%94%BA%E5%85%AC%E5%9C%92%E3%81%8B%E3%82%89%E8%A6%8B%E3%81%88%E3%82%8B%E9%96%A2%E8%A5%BF%E3%83%86%E3%83%AC%E3%83%93_Ougimachi_park_-_panoramio.jpg",
     "photoThumb": "photos/kantele-ogimachi-park/thumb.jpg"
   },
@@ -1940,7 +1940,7 @@
       ]
     },
     "photoPath": "photos/marine-messe-fukuoka/01.jpg",
-    "photoCredit": "Wikimedia Commons（マリンメッセ福岡外観）",
+    "photoCredit": "そらみみ／CC BY-SA 4.0（Wikimedia Commons）",
     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Marine_Messe_Fukuoka_20161006.jpg",
     "photoThumb": "photos/marine-messe-fukuoka/thumb.jpg"
   },
@@ -1970,7 +1970,7 @@
       ]
     },
     "photoPath": "photos/fukuoka-sunpalace/01.jpg",
-    "photoCredit": "Wikimedia Commons（福岡サンパレス外観）",
+    "photoCredit": "そらみみ／CC BY-SA 4.0（Wikimedia Commons）",
     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Fukuoka_Sunpalace_20161006.jpg",
     "photoThumb": "photos/fukuoka-sunpalace/thumb.jpg"
   },
@@ -1999,7 +1999,7 @@
       ]
     },
     "photoPath": "photos/kitakyushu-soleil-hall/01.jpg",
-    "photoCredit": "Wikimedia Commons（北九州ソレイユホール＝旧九州厚生年金会館外観）",
+    "photoCredit": "Wiki591801／CC BY 3.0（Wikimedia Commons）",
     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Kyushu_Koseinenkin_Kaikan.JPG",
     "photoThumb": "photos/kitakyushu-soleil-hall/thumb.jpg"
   },
