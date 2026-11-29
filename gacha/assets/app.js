@@ -443,12 +443,32 @@ function confetti(host) {
   host.appendChild(box); setTimeout(() => box.remove(), 3400);
 }
 /* ---------- 引いたカードを画像に(../assets/share.js) ---------- */
+/* カードの画像は、カードが出た時点で裏で作り始める（押したらすぐシェアできるように） */
+let cardPrep = { key: '', p: null };
+function cardArgs() {
+  const m = view.last; if (!m) return null;
+  const src = m.shots[view.shot], hit = view.hit, no = `No.${String(m.order + 1 > 90 ? 0 : m.order + 1).padStart(2, '0')}-${String(view.shot + 1).padStart(2, '0')}`;
+  return { m, src, hit, no, key: `${m.id}/${view.shot}/${hit ? 1 : 0}` };
+}
+function cardBlob() {
+  const a = cardArgs(); if (!a) return Promise.reject(new Error('no card'));
+  if (cardPrep.key !== a.key || !cardPrep.p) {
+    cardPrep = { key: a.key, p: drawCardImage(a.m, a.src ? PRfull(a.src) : null, a.hit, a.no) };
+    cardPrep.p.catch(() => { if (cardPrep.key === a.key) cardPrep.p = null; });
+  }
+  return cardPrep.p;
+}
+function warmCard() {
+  if (!document.querySelector('[data-act="sharecard"]')) return;
+  const a = cardArgs(); if (!a || (cardPrep.key === a.key && cardPrep.p)) return;
+  setTimeout(() => { if (document.querySelector('[data-act="sharecard"]')) cardBlob().catch(() => {}); }, 400);
+}
 function shareCard() {
   const m = view.last; if (!m || !window.PRshare) return;
-  const src = m.shots[view.shot], hit = view.hit, no = `No.${String(m.order + 1 > 90 ? 0 : m.order + 1).padStart(2, '0')}-${String(view.shot + 1).padStart(2, '0')}`;
+  const hit = view.hit;
   const p = mine();
   PRshare.open({
-    make: () => drawCardImage(m, src ? PRfull(src) : null, hit, no),
+    make: () => cardBlob(),
     name: `oshi-gacha-${m.name.toLowerCase()}.png`,
     title: '推しガチャ開封所',
     text: hit ? `推しガチャで${m.name}を自引きしました！ #推しガチャ開封所 #PLAYROOM` : `推しガチャで${m.name}が出ました（${p ? p.pulls : 1}袋目） #推しガチャ開封所 #PLAYROOM`,
@@ -673,7 +693,8 @@ function toast(t) {
 function copy(text, done) {
   (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast(done)).catch(() => toast(text));
 }
-function renderAll() {
+function renderAll() { renderAllInner(); try { warmCard(); } catch (e) {} }
+function renderAllInner() {
   if (mode === 'loading') { $('banner').hidden = $('roombar').hidden = $('guide').hidden = $('tabs').hidden = $('panel').hidden = true; $('players').innerHTML = ''; renderStage(); return; }
   renderTop(); renderStage();
   const panel = $('panel');

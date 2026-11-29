@@ -373,7 +373,10 @@ function end(kind){
     $("again").onclick=showIntro;
     const img={kind,no,got,total:keys.length,ending:E.name,clear,text:fill(E.text),time:fmt(S.t),where:SCN.where(S),ticket:R.ticket,checks:R.checks,big:R.big,title:S.titleObj.name,name:S.name,nameLabel:SCN.intro.field?SCN.intro.field.short:"",stats:R.stats};
     const blobP=makeImage(img).catch(()=>null);
-    $("saveImg").onclick=()=>saveResult(blobP,img);
+    /* 推し当てと同じ形：結果画面にそのままシェアのボタンを置く（画像はもう作り始めている） */
+    if(window.PRshare&&PRshare.mount) PRshare.mount($("saveImg"),{make:()=>blobP.then(b=>{if(!b)throw new Error("image");return b}),name:SCN.id+"-result.png",title:SCN.title,
+      text:`【${SCN.title}】${img.ending}で帰りました。 #ライブ帰りシミュレーター #PLAYROOM`,url:location.origin+location.pathname});
+    else $("saveImg").onclick=()=>saveResult(blobP,img);
   };
   if(SCN.endings[kind].black){const el=$("osd");el.hidden=false;el.className="ov dead";el.innerHTML="";setTimeout(()=>{el.hidden=true;el.className="ov osd";go()},1600)}else go();
 }

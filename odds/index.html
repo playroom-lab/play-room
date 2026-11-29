@@ -215,7 +215,7 @@ footer a{color:inherit}
   <p>MAZZEL・BMSG公式とは関係のない非公式ファンメイドサイトです。<br><a href="../">PLAY ROOM トップへ</a></p>
 </footer>
 
-<script src="../assets/share.js"></script>
+<script src="../assets/share.js?v=20261129s"></script>
 <script>
 (function () {
   "use strict";
@@ -366,6 +366,8 @@ footer a{color:inherit}
   }
 
   var last = null, lastR = null;
+  /* シェア用の画像は、条件が変わるたびに裏で作り直しておく（押したらすぐシェアできるように） */
+  var oddsPrep = window.PRshare && PRshare.prepare ? PRshare.prepare(function () { return drawImage(last, lastR); }) : null;
   function render() {
     var c = readCfg(); last = c;
     $("totalKinds").textContent = c.N;
@@ -377,7 +379,7 @@ footer a{color:inherit}
 
     $("tooMany").hidden = c.k <= MAX_COMP;
     if (c.k > MAX_COMP) { $("resNum").textContent = "—"; $("resMeter").style.width = "0"; $("verdict").textContent = ""; $("needBody").innerHTML = ""; return; }
-    var r = compute(c); lastR = r;
+    var r = compute(c); lastR = r; if (oddsPrep) oddsPrep.invalidate(900);
     var p = r.pBuy;
     $("resNum").textContent = pct(p);
     $("resMeter").style.width = (p * 100).toFixed(1) + "%";
@@ -458,7 +460,7 @@ footer a{color:inherit}
   $("shareBtn").addEventListener("click", function () {
     var c = last, r = lastR; if (!c || !r) return;
     var text = "【ランダム期待値チェッカー】全" + c.N + "種のランダムを" + c.n + "枚買って、推し" + c.k + "種がそろう確率は " + pct(r.pBuy) + "% #PLAYROOM";
-    PRshare.open({ make: function () { return drawImage(c, r); }, name: "random-odds.png", title: "ランダム期待値チェッカー", text: text, url: location.href });
+    PRshare.open({ make: function () { return oddsPrep ? oddsPrep.get() : drawImage(c, r); }, name: "random-odds.png", title: "ランダム期待値チェッカー", text: text, url: location.href });
   });
   /* 結果の画像 */
   function drawImage(c, r) {
