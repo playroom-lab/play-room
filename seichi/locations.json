@@ -2556,46 +2556,6 @@
     }
   },
   {
-    "id": "happo-ueno",
-    "name": "海鮮市場 八芳 上野店",
-    "prefecture": "東京都",
-    "city": "台東区",
-    "category": "tv",
-    "relatedWorks": [
-      "ヒルナンデス！（2026/11/25）上野・アメ横 オープン1年未満の店探し"
-    ],
-    "members": [
-      "KAIRYU"
-    ],
-    "addressOrArea": "東京都台東区上野4-7-8 アメ横センタービル2F",
-    "lat": 35.7096,
-    "lng": 139.7746,
-    "sourceUrls": [
-      "https://www.activitv.com/entry/hirunan_261125_ueno-2/"
-    ],
-    "notes": "",
-    "visitTips": "好きな食材を選んで、しゃぶしゃぶや浜焼きにする体験型の店／1皿ごとの注文制",
-    "confidence": "high",
-    "access": "open",
-    "visit": {
-      "status": "open",
-      "hours": "11:00〜翌5:00（毎月第3水曜は18:00から）",
-      "fee": "1皿330円〜（牡蠣・ホタテ990円など）",
-      "closed": "なし",
-      "notes": [
-        "好きな食材を選んで、しゃぶしゃぶや浜焼きにする体験型の店",
-        "1皿ごとの注文制"
-      ]
-    },
-    "embeds": [
-      {
-        "type": "x",
-        "url": "https://x.com/hirunandes_4ntv/status/2125212853741531559",
-        "title": "ヒルナンデス！公式X（放送告知）"
-      }
-    ]
-  },
-  {
     "id": "doya-champon-ueno",
     "name": "どやちゃんぽん",
     "prefecture": "東京都",
@@ -2625,45 +2585,6 @@
       "notes": [
         "韓国式中華の専門店（裏上野）",
         "仲御徒町駅から徒歩すぐ"
-      ]
-    },
-    "embeds": [
-      {
-        "type": "x",
-        "url": "https://x.com/hirunandes_4ntv/status/2125212853741531559",
-        "title": "ヒルナンデス！公式X（放送告知）"
-      }
-    ]
-  },
-  {
-    "id": "snow-salt-ueno",
-    "name": "SNOW SALT（スノーソルト）",
-    "prefecture": "東京都",
-    "city": "台東区",
-    "category": "tv",
-    "relatedWorks": [
-      "ヒルナンデス！（2026/11/25）上野・アメ横 オープン1年未満の店探し"
-    ],
-    "members": [
-      "KAIRYU"
-    ],
-    "addressOrArea": "東京都台東区東上野2-13-2",
-    "lat": 35.7097,
-    "lng": 139.7808,
-    "sourceUrls": [
-      "https://www.activitv.com/entry/hirunan_261125_ueno-2/"
-    ],
-    "notes": "",
-    "visitTips": "塩ソフトクリームの専門店",
-    "confidence": "high",
-    "access": "open",
-    "visit": {
-      "status": "open",
-      "hours": "店に確認",
-      "fee": "塩ソフトクリーム480円〜",
-      "closed": "店に確認",
-      "notes": [
-        "塩ソフトクリームの専門店"
       ]
     },
     "embeds": [
