@@ -12,7 +12,46 @@
 (function () {
   "use strict";
   window.PR_COSTUMES = {
-    /* "p23": { full: "ベストアーティスト2026", short: "ベスアー2026" }, */
+    "p23": { full: "ベストアーティスト26", short: "ベスア26" },
+    "p22": { full: "D.U.N.K. in the city", short: "D.U.N.K.特番" },
+    "p21": { full: "VMAJ26", short: "VMAJ" },
+    "p20": { full: "VMAJ26", short: "VMAJ" },
+    "p19": { full: "BMSG FES’26", short: "FES’26" },
+    "p18": { full: "歌の感謝祭26", short: "感謝祭26" },
+    "p17": { full: "Nameless MythS", short: "Nameless" },
+    "p16": { full: "マグロック", short: "マグロ" },
+    "p15": { full: "CDTVライブ!ライブ!", short: "CDTV" },
+    "p14": { full: "サマソニ大阪", short: "サマソニ" },
+    "p13": { full: "BEAT AX", short: "ビトア" },
+    "p11": { full: "NUMBER SHOT", short: "ナンショ" },
+    "p10": { full: "a-nation", short: "エーネ" },
+    "p09": { full: "BMSG FES’25", short: "FES’25" },
+    "p08": { full: "コンフェス", short: "コンフェス" },
+    "p07": { full: "ももいろ歌合戦", short: "ももいろ歌合戦" },
+    "p06": { full: "ミニライブ", short: "ミニラ" },
+    "p05": { full: "平安神宮", short: "平安" },
+    "p04": { full: "Mステ", short: "Mステ" },
+    "p03": { full: "D.U.N.K.", short: "D.U.N.K." },
+    "p02": { full: "The Voice", short: "The Voice" },
+    "p01": { full: "アリーナツアー", short: "アリツア" },
+    "n1": { full: "BMSG FES’26", short: "FES’26" },
+    "n2": { full: "PHOTO BOOK", short: "写真集" },
+    "n3": { full: "Touch", short: "Touch" },
+    "a01": { full: "GUAD", short: "GUAD" },
+    "a02": { full: "BANQUET BANG", short: "BB" },
+    "a03": { full: "Only You", short: "Only You" },
+    "a04": { full: "DANGER", short: "DANGER" },
+    "a05": { full: "King Kila Game", short: "KKG" },
+    "a06": { full: "J.O.K.E.R.", short: "J.O.K.E.R." },
+    "a07": { full: "MAZQUERADE", short: "MAZQUERADE" },
+    "a08": { full: "SS", short: "SS" },
+    "a09": { full: "Parade", short: "Parade" },
+    "a10": { full: "Waterfall", short: "Waterfall" },
+    "a11": { full: "Carnival", short: "Carnival" },
+    "a12": { full: "Vivid", short: "Vivid" },
+    "a13": { full: "BMSG FES’25", short: "FES’25" },
+    "a14": { full: "BMSG FES’24", short: "FES’24" },
+    "a15": { full: "So Strawberry", short: "So 🍓" }
   };
 
   window.PRcostume = function (key, kind) {
