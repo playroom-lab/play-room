@@ -1841,11 +1841,9 @@
         "人気店で行列ができる。売り切れることもある"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Tenjinbashisuji_shopping_street_-_panoramio_%2825%29.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Tenjinbashisuji_shopping_street_-_panoramio_%2825%29.jpg?width=500",
-    "photoCredit": "DVMG／CC BY 3.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Tenjinbashisuji_shopping_street_-_panoramio_%2825%29.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/nakamuraya-tenjinbashi/01.jpg",
+    "photoThumb": "photos/nakamuraya-tenjinbashi/thumb.jpg",
+    "photoCredit": "MAZZEL公式YouTube「MAZZEL ROOM（まぜべや）」カイセイさんぽ #02"
   },
   {
     "id": "tenjinbashisuji-shotengai",
@@ -1877,8 +1875,7 @@
       ]
     },
     "photoPath": "photos/tenjinbashisuji-shotengai/01.jpg",
-    "photoCredit": "nakashi／CC BY-SA 2.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Tenjinbashisuji_shotengai_%E5%A4%A9%E7%A5%9E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97_%2852554982008%29.jpg",
+    "photoCredit": "MAZZEL公式YouTube「MAZZEL ROOM（まぜべや）」カイセイさんぽ #02",
     "photoThumb": "photos/tenjinbashisuji-shotengai/thumb.jpg"
   },
   {
@@ -1985,65 +1982,6 @@
     "photoCredit": "そらみみ／CC BY-SA 4.0（Wikimedia Commons）",
     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Marine_Messe_Fukuoka_20161006.jpg",
     "photoThumb": "photos/marine-messe-fukuoka/thumb.jpg"
-  },
-  {
-    "id": "fukuoka-sunpalace",
-    "name": "福岡サンパレス ホテル&ホール",
-    "prefecture": "福岡県",
-    "city": "福岡市博多区",
-    "category": "live",
-    "relatedWorks": [
-      "2nd One Man Tour 2025 “Royal Straight Flush” 福岡公演（2025-05-28）"
-    ],
-    "members": [],
-    "addressOrArea": "福岡県福岡市博多区築港本町2-1",
-    "lat": 33.602,
-    "lng": 130.4062,
-    "sourceUrls": [],
-    "notes": "",
-    "visitTips": "館内に入れるのは公演の日だけ。それ以外は外観のみ／ホテル部分のレストランなどは公演日以外も利用できる",
-    "confidence": "high",
-    "access": "limited",
-    "visit": {
-      "status": "limited",
-      "notes": [
-        "館内に入れるのは公演の日だけ。それ以外は外観のみ",
-        "ホテル部分のレストランなどは公演日以外も利用できる"
-      ]
-    },
-    "photoPath": "photos/fukuoka-sunpalace/01.jpg",
-    "photoCredit": "そらみみ／CC BY-SA 4.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Fukuoka_Sunpalace_20161006.jpg",
-    "photoThumb": "photos/fukuoka-sunpalace/thumb.jpg"
-  },
-  {
-    "id": "kitakyushu-soleil-hall",
-    "name": "北九州ソレイユホール",
-    "prefecture": "福岡県",
-    "city": "北九州市小倉北区",
-    "category": "event",
-    "relatedWorks": [
-      "めざましテレビ30周年フェス in 福岡（2024-02-24）"
-    ],
-    "members": [],
-    "addressOrArea": "福岡県北九州市小倉北区馬借3-6-42",
-    "lat": 33.8806,
-    "lng": 130.8812,
-    "sourceUrls": [],
-    "notes": "",
-    "visitTips": "館内に入れるのは公演の日だけ。それ以外は外観のみ",
-    "confidence": "high",
-    "access": "limited",
-    "visit": {
-      "status": "limited",
-      "notes": [
-        "館内に入れるのは公演の日だけ。それ以外は外観のみ"
-      ]
-    },
-    "photoPath": "photos/kitakyushu-soleil-hall/01.jpg",
-    "photoCredit": "Wiki591801／CC BY 3.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Kyushu_Koseinenkin_Kaikan.JPG",
-    "photoThumb": "photos/kitakyushu-soleil-hall/thumb.jpg"
   },
   {
     "id": "sharepuku-harajuku",
