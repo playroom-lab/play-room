@@ -2035,36 +2035,6 @@
     "photoNote": "周辺の様子"
   },
   {
-    "id": "sapporo-hitaru",
-    "name": "札幌文化芸術劇場 hitaru",
-    "prefecture": "北海道",
-    "city": "札幌市中央区",
-    "category": "live",
-    "relatedWorks": [
-      "2nd One Man Tour 2025 “Royal Straight Flush” 札幌公演（2025-05-12・13）"
-    ],
-    "members": [],
-    "addressOrArea": "北海道札幌市中央区北1条西1丁目 札幌市民交流プラザ",
-    "lat": 43.0626,
-    "lng": 141.3561,
-    "sourceUrls": [],
-    "notes": "",
-    "visitTips": "館内に入れるのは公演の日だけ。それ以外は外観のみ／建物の1階・2階の交流スペースは公演日以外も入れる",
-    "confidence": "high",
-    "access": "limited",
-    "visit": {
-      "status": "limited",
-      "notes": [
-        "館内に入れるのは公演の日だけ。それ以外は外観のみ",
-        "建物の1階・2階の交流スペースは公演日以外も入れる"
-      ]
-    },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D%E5%89%B5%E4%B8%96%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D%E5%89%B5%E4%B8%96%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2.jpg?width=500",
-    "photoCredit": "Onemanshow／CC BY 3.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D%E5%89%B5%E4%B8%96%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2.jpg"
-  },
-  {
     "id": "marine-messe-fukuoka",
     "name": "マリンメッセ福岡 B館",
     "prefecture": "福岡県",
