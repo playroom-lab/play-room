@@ -182,40 +182,6 @@
     "photoThumb": "photos/restaurant-luke/thumb.jpg"
   },
   {
-    "id": "topic-plaza",
-    "name": "トピレックプラザ",
-    "prefecture": "東京都",
-    "city": "江東区",
-    "category": "mv",
-    "relatedWorks": [
-      "Touch"
-    ],
-    "members": [],
-    "addressOrArea": "東京都江東区南砂6-7-15",
-    "lat": 35.6688,
-    "lng": 139.8297,
-    "sourceUrls": [
-      "https://musicentamelabo.com/mazzel-touch-mv-location/"
-    ],
-    "notes": "「Touch」MVクレジット掲載。屋上駐車場風シーンとの対応はファン調査段階。",
-    "visitTips": "ふつうのショッピングセンター。買い物客として利用を／駐車場での撮影やダンスは禁止。車の通行に注意",
-    "confidence": "high",
-    "access": "open",
-    "visit": {
-      "status": "open",
-      "hours": "店舗により異なる",
-      "fee": "無料",
-      "notes": [
-        "ふつうのショッピングセンター。買い物客として利用を",
-        "駐車場での撮影やダンスは禁止。車の通行に注意"
-      ]
-    },
-    "photoPath": "photos/topic-plaza/01.jpg",
-    "photoCredit": "公式X Touch 350万再生 BTS（#RYUKI・ヘリ／トピレック）",
-    "photoSourceUrl": "https://x.com/i/status/2114702754086330529",
-    "photoThumb": "photos/topic-plaza/thumb.jpg"
-  },
-  {
     "id": "yodobashi-church",
     "name": "淀橋教会（エクレシアホール／インマヌエル礼拝堂）",
     "prefecture": "東京都",
@@ -737,10 +703,9 @@
         "表参道駅B1出口すぐ"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Spiral_Building.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Spiral_Building.jpg?width=500",
-    "photoCredit": "Wiiii／CC BY-SA 3.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Spiral_Building.jpg",
+    "photoPath": "photos/aoyama-spiral-garden/01.jpg",
+    "photoThumb": "photos/aoyama-spiral-garden/thumb.jpg",
+    "photoCredit": "MAZZEL公式YouTube「J.O.K.E.R.」MV",
     "embeds": [
       {
         "type": "youtube",
