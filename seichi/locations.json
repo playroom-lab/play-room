@@ -471,10 +471,10 @@
         "title": "MAZZEL公式X（セラピーゲーム第3話）"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Ferris_wheel_in_Tobu_Zoo_Park_001.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ferris_wheel_in_Tobu_Zoo_Park_001.jpg?width=500",
-    "photoCredit": "Ocdp／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Ferris_wheel_in_Tobu_Zoo_Park_001.jpg"
+    "photoPath": "photos/tobu-zoo-park/01.jpg",
+    "photoThumb": "photos/tobu-zoo-park/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（セラピーゲーム第3話）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/1988570595710431609"
   },
   {
     "id": "jogashima-area",
@@ -506,10 +506,10 @@
         "直売所は営業時間内に。駐車は有料駐車場へ"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/250429_Jogashima_Lighthouse_03.jpg?width=1280",
-    "photoCredit": "Aspere／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:250429_Jogashima_Lighthouse_03.jpg",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/250429_Jogashima_Lighthouse_03.jpg?width=500",
+    "photoPath": "photos/jogashima-area/01.jpg",
+    "photoCredit": "MAZZEL公式X（セラピーゲーム第8話）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2001261305593008616",
+    "photoThumb": "photos/jogashima-area/thumb.jpg",
     "embeds": [
       {
         "type": "x",
@@ -594,10 +594,10 @@
         "title": "MAZZEL公式X（セラピーゲーム第5話）"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Homon_Park_Funsuisen_%26_Homon_Kaikan.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Homon_Park_Funsuisen_%26_Homon_Kaikan.jpg?width=500",
-    "photoCredit": "Suikotei／CC BY-SA 4.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Homon_Park_Funsuisen_%26_Homon_Kaikan.jpg"
+    "photoPath": "photos/toyomon-park/01.jpg",
+    "photoThumb": "photos/toyomon-park/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（セラピーゲーム第5話）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/1993643398402838576"
   },
   {
     "id": "shiokaze-park",
@@ -721,11 +721,10 @@
         "title": "So Strawberry（MV）"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Maruyama-cho_Shibuya.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Maruyama-cho_Shibuya.jpg?width=500",
-    "photoCredit": "Joi／CC BY 2.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Maruyama-cho_Shibuya.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/hifi-disco-bar-chaos/01.jpg",
+    "photoThumb": "photos/hifi-disco-bar-chaos/thumb.jpg",
+    "photoCredit": "MAZZEL公式YouTube「So Strawberry」MV",
+    "photoSourceUrl": "https://www.youtube.com/watch?v=76lNhpUKrEc"
   },
   {
     "id": "osteria-azzurro",
@@ -1073,11 +1072,11 @@
         "title": "ヒルナンデス！公式告知"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Ameyoko_June_2022.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ameyoko_June_2022.jpg?width=500",
-    "photoCredit": "Syced／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Ameyoko_June_2022.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/_ueno-loca/01.jpg",
+    "photoThumb": "photos/_ueno-loca/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（ヒルナンデス！）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2112407210072432654",
+    "photoNote": "ロケ当日の公式写真"
   },
   {
     "id": "kokkogo-ueno",
@@ -1128,11 +1127,11 @@
         "title": "ヒルナンデス！公式告知"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Ameyoko_Shopping_Streets%2C_Ueno_%2853416667926%29.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ameyoko_Shopping_Streets%2C_Ueno_%2853416667926%29.jpg?width=500",
-    "photoCredit": "Stephen Kelly／CC BY 2.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Ameyoko_Shopping_Streets%2C_Ueno_%2853416667926%29.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/_ueno-loca/01.jpg",
+    "photoThumb": "photos/_ueno-loca/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（ヒルナンデス！）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2112407210072432654",
+    "photoNote": "ロケ当日の公式写真"
   },
   {
     "id": "inokashira-park-zoo",
@@ -1784,8 +1783,8 @@
       ]
     },
     "photoPath": "photos/yoyogi-national-gymnasium/01.jpg",
-    "photoCredit": "Arne Müseler／CC BY-SA 3.0 DE（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Kokuritsu_Yoyogi_Ky%C5%8Dgij%C5%8D_1.jpg",
+    "photoCredit": "MAZZEL公式X｜photo by @tsuda_aka_2d",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2063250753775620508",
     "photoThumb": "photos/yoyogi-national-gymnasium/thumb.jpg",
     "embeds": [
       {
@@ -2000,8 +1999,8 @@
       ]
     },
     "photoPath": "photos/marine-messe-fukuoka/01.jpg",
-    "photoCredit": "そらみみ／CC BY-SA 4.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Marine_Messe_Fukuoka_20161006.jpg",
+    "photoCredit": "MAZZEL公式X｜photo by @tsuda_aka_2d",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2054545630505377843",
     "photoThumb": "photos/marine-messe-fukuoka/thumb.jpg",
     "embeds": [
       {
@@ -2047,11 +2046,10 @@
         "5階までは細い階段のみ。支払いはキャッシュレスのみ"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Japan_Tokyo_Takeshita_street_at_summer_-_%E6%9D%B1%E4%BA%AC%E7%AB%B9%E4%B8%8B.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Japan_Tokyo_Takeshita_street_at_summer_-_%E6%9D%B1%E4%BA%AC%E7%AB%B9%E4%B8%8B.jpg?width=500",
-    "photoCredit": "japanvlogjp／CC BY-SA 4.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Japan_Tokyo_Takeshita_street_at_summer_-_%E6%9D%B1%E4%BA%AC%E7%AB%B9%E4%B8%8B.jpg",
-    "photoNote": "周辺の様子",
+    "photoPath": "photos/sharepuku-harajuku/01.jpg",
+    "photoThumb": "photos/sharepuku-harajuku/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（よるのブランチ）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2052231008775512191",
     "embeds": [
       {
         "type": "x",
@@ -2271,11 +2269,11 @@
         "title": "お店の公式Instagram"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Kiyosumi_Garden_pond.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kiyosumi_Garden_pond.jpg?width=500",
-    "photoCredit": "JuicyTomato56／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Kiyosumi_Garden_pond.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/_kiyosumi-loca/01.jpg",
+    "photoThumb": "photos/_kiyosumi-loca/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（ヒルナンデス！）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2115314759998558645",
+    "photoNote": "ロケ当日の公式写真"
   },
   {
     "id": "k-nuts-kiyosumi",
@@ -2322,11 +2320,11 @@
         "title": "お店の公式Instagram"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Kiyosumi_Garden_5.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kiyosumi_Garden_5.jpg?width=500",
-    "photoCredit": "JuicyTomato56／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Kiyosumi_Garden_5.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/_kiyosumi-loca/01.jpg",
+    "photoThumb": "photos/_kiyosumi-loca/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（ヒルナンデス！）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2115314759998558645",
+    "photoNote": "ロケ当日の公式写真"
   },
   {
     "id": "un-donut-kiyosumi",
@@ -2372,11 +2370,11 @@
         "title": "お店の公式Instagram"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukagawa_Edo_Museum.JPG?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukagawa_Edo_Museum.JPG?width=500",
-    "photoCredit": "Abasaa／パブリックドメイン（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Fukagawa_Edo_Museum.JPG",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/_kiyosumi-loca/01.jpg",
+    "photoThumb": "photos/_kiyosumi-loca/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（ヒルナンデス！）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2115314759998558645",
+    "photoNote": "ロケ当日の公式写真"
   },
   {
     "id": "yorimichi-stand",
@@ -2422,11 +2420,11 @@
         "title": "お店の公式Instagram"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Toei_Kiyosumisirakawa_sta_003.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Toei_Kiyosumisirakawa_sta_003.jpg?width=500",
-    "photoCredit": "東京特許許可局／CC BY-SA 3.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Toei_Kiyosumisirakawa_sta_003.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/_kiyosumi-loca/01.jpg",
+    "photoThumb": "photos/_kiyosumi-loca/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（ヒルナンデス！）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2115314759998558645",
+    "photoNote": "ロケ当日の公式写真"
   },
   {
     "id": "udonya-damon",
@@ -2472,11 +2470,11 @@
         "title": "お店の公式X"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Monzen-nakacho_Station_-_exit-3-2018-3-10.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Monzen-nakacho_Station_-_exit-3-2018-3-10.jpg?width=500",
-    "photoCredit": "Nesnad／CC BY 4.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Monzen-nakacho_Station_-_exit-3-2018-3-10.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/_kiyosumi-loca/01.jpg",
+    "photoThumb": "photos/_kiyosumi-loca/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（ヒルナンデス！）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2115314759998558645",
+    "photoNote": "ロケ当日の公式写真"
   },
   {
     "id": "fukagawa-iseya-honten",
@@ -2523,11 +2521,11 @@
         "title": "お店の公式Instagram"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukagawa_Fudodo_Old_Main_Hall.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukagawa_Fudodo_Old_Main_Hall.jpg?width=500",
-    "photoCredit": "Tak1701d／CC BY-SA 3.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Fukagawa_Fudodo_Old_Main_Hall.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/_kiyosumi-loca/01.jpg",
+    "photoThumb": "photos/_kiyosumi-loca/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（ヒルナンデス！）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2115314759998558645",
+    "photoNote": "ロケ当日の公式写真"
   },
   {
     "id": "hanabana-monnaka",
@@ -2574,11 +2572,11 @@
         "title": "お店の公式Instagram"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Approach_to_Fukagawa_Fudo-do_201409.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Approach_to_Fukagawa_Fudo-do_201409.jpg?width=500",
-    "photoCredit": "Tak1701d／パブリックドメイン（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Approach_to_Fukagawa_Fudo-do_201409.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/_kiyosumi-loca/01.jpg",
+    "photoThumb": "photos/_kiyosumi-loca/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（ヒルナンデス！）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2115314759998558645",
+    "photoNote": "ロケ当日の公式写真"
   },
   {
     "id": "punikko-ikebukuro-parco",
@@ -2624,11 +2622,10 @@
         "title": "お店の公式Instagram"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Ikebukuro_PARCO_2017-10-26.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ikebukuro_PARCO_2017-10-26.jpg?width=500",
-    "photoCredit": "Asanagi／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Ikebukuro_PARCO_2017-10-26.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/punikko-ikebukuro-parco/01.jpg",
+    "photoThumb": "photos/punikko-ikebukuro-parco/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（王様のブランチ）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2073302085278564649"
   },
   {
     "id": "tokyo-disneyland",
@@ -2697,11 +2694,11 @@
         "づけまぐろと炙り穴子がのった丼"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Chuo-dori_Street_from_Ginza_5-Chome_Crossroads_%28north%29.JPG?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Chuo-dori_Street_from_Ginza_5-Chome_Crossroads_%28north%29.JPG?width=500",
-    "photoCredit": "そらみみ／CC BY-SA 4.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Chuo-dori_Street_from_Ginza_5-Chome_Crossroads_%28north%29.JPG",
-    "photoNote": "周辺の様子",
+    "photoPath": "photos/_higashiginza-loca/01.jpg",
+    "photoThumb": "photos/_higashiginza-loca/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（ヒルナンデス！）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2120094127660396677",
+    "photoNote": "ロケ当日の公式写真",
     "embeds": [
       {
         "type": "x",
@@ -2751,11 +2748,11 @@
         "title": "お店の公式Instagram"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Chuo-dori_Ginza.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Chuo-dori_Ginza.jpg?width=500",
-    "photoCredit": "Gary／CC BY-SA 2.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Chuo-dori_Ginza.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/_higashiginza-loca/01.jpg",
+    "photoThumb": "photos/_higashiginza-loca/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（ヒルナンデス！）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2120094127660396677",
+    "photoNote": "ロケ当日の公式写真"
   },
   {
     "id": "ginza-hitsujiya-hanare",
@@ -2788,11 +2785,11 @@
         "MAZZELの2人が食べたかは番組情報でははっきりしない"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Chuo_Dori_Street%2C_Ginza_%2830312237258%29.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Chuo_Dori_Street%2C_Ginza_%2830312237258%29.jpg?width=500",
-    "photoCredit": "Fabio Achilli／CC BY 2.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Chuo_Dori_Street%2C_Ginza_%2830312237258%29.jpg",
-    "photoNote": "周辺の様子",
+    "photoPath": "photos/_higashiginza-loca/01.jpg",
+    "photoThumb": "photos/_higashiginza-loca/thumb.jpg",
+    "photoCredit": "MAZZEL公式X（ヒルナンデス！）",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2120094127660396677",
+    "photoNote": "ロケ当日の公式写真",
     "embeds": [
       {
         "type": "x",
