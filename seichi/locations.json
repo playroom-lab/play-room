@@ -1817,7 +1817,14 @@
     "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_Springs_Makuhari.jpg?width=1280",
     "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_Springs_Makuhari.jpg?width=500",
     "photoCredit": "掬茶／CC BY-SA 3.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Hotel_Springs_Makuhari.jpg"
+    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Hotel_Springs_Makuhari.jpg",
+    "embeds": [
+      {
+        "type": "youtube",
+        "id": "KmWhrWESKPU",
+        "title": "BANQUET BANG（MV）"
+      }
+    ]
   },
   {
     "id": "yoyogi-national-gymnasium",
