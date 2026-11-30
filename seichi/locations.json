@@ -4,9 +4,9 @@
     "name": "大谷資料館（大谷石地下採掘場跡）",
     "prefecture": "栃木県",
     "city": "宇都宮市",
-    "category": "event",
+    "category": "mv",
     "relatedWorks": [
-      "MISSION（関連・MISSIONx2最終）",
+      "MISSION（MV）",
       "MISSIONx2 最終審査",
       "The Voice（Dance Performance Video）"
     ],
@@ -2721,10 +2721,9 @@
         "ヴィランズ・ハロウィーン“Into the Frenzy”は1日1回・夕方"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Cinderella_Castle_at_the_Tokyo_Disneyland_Resort.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Cinderella_Castle_at_the_Tokyo_Disneyland_Resort.jpg?width=500",
-    "photoCredit": "PublicDomainFan08／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Cinderella_Castle_at_the_Tokyo_Disneyland_Resort.jpg"
+    "photoPath": "photos/tokyo-disneyland/01.jpg",
+    "photoThumb": "photos/tokyo-disneyland/thumb.jpg",
+    "photoCredit": "公式X（王様のブランチ 2026/10/3 出演時）"
   },
   {
     "id": "ginza-marui",
