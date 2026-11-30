@@ -116,38 +116,6 @@
     "photoThumb": "photos/yokohama-osanbashi/thumb.jpg"
   },
   {
-    "id": "pacifico-yokohama",
-    "name": "パシフィコ横浜 国立大ホール",
-    "prefecture": "神奈川県",
-    "city": "横浜市西区",
-    "category": "live",
-    "relatedWorks": [
-      "2nd Fan Meeting -Play at the MUZEUM Vol.2-"
-    ],
-    "members": [],
-    "addressOrArea": "神奈川県横浜市西区みなとみらい1-1-1",
-    "lat": 35.4586,
-    "lng": 139.6367,
-    "sourceUrls": [
-      "https://raw.githubusercontent.com/rikomuze/mazzel-nenpyo/main/data/events.json"
-    ],
-    "notes": "ファンミVol.2会場（年表データ）。大規模会場としての関連スポット。",
-    "visitTips": "ホール内に入れるのは公演の日だけ。それ以外は外観のみ／みなとみらい駅から徒歩約5分",
-    "confidence": "high",
-    "access": "limited",
-    "visit": {
-      "status": "limited",
-      "notes": [
-        "ホール内に入れるのは公演の日だけ。それ以外は外観のみ",
-        "みなとみらい駅から徒歩約5分"
-      ]
-    },
-    "photoPath": "photos/pacifico-yokohama/01.jpg",
-    "photoCredit": "Tokumeigakarinoaoshima／CC BY-SA 4.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Pacifico_Yokohama.jpg",
-    "photoThumb": "photos/pacifico-yokohama/thumb.jpg"
-  },
-  {
     "id": "restaurant-luke",
     "name": "RESTAURANT LUKE with SKY LOUNGE",
     "prefecture": "東京都",
@@ -1408,11 +1376,9 @@
         "title": "めざましテレビ公式X"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Yokohama_Chinatown_35.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Yokohama_Chinatown_35.jpg?width=500",
-    "photoCredit": "Syced／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Yokohama_Chinatown_35.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/cafe-giang-chinatown/01.jpg",
+    "photoThumb": "photos/cafe-giang-chinatown/thumb.jpg",
+    "photoCredit": "運営者撮影"
   },
   {
     "id": "jukei-charo-chinatown",
@@ -1511,11 +1477,9 @@
         "title": "めざましテレビ公式X"
       }
     ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Yokohama_Chinatown_4.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Yokohama_Chinatown_4.jpg?width=500",
-    "photoCredit": "Syced／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Yokohama_Chinatown_4.jpg",
-    "photoNote": "周辺の様子"
+    "photoPath": "photos/patissieres-jogenro/01.jpg",
+    "photoThumb": "photos/patissieres-jogenro/thumb.jpg",
+    "photoCredit": "運営者撮影"
   },
   {
     "id": "hosho-chinatown",
