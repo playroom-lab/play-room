@@ -1283,8 +1283,16 @@
       ]
     },
     "photoPath": "photos/pattaya-thailand/01.jpg",
-    "photoCredit": "公式X",
-    "photoThumb": "photos/pattaya-thailand/thumb.jpg"
+    "photoCredit": "MAZZEL公式X",
+    "photoThumb": "photos/pattaya-thailand/thumb.jpg",
+    "photoSourceUrl": "https://x.com/mazzel_official/status/2119331083397496880",
+    "embeds": [
+      {
+        "type": "x",
+        "url": "https://x.com/mazzel_official/status/2119331083397496880",
+        "title": "MAZZEL公式X"
+      }
+    ]
   },
   {
     "id": "kashiwo-shokudo",
