@@ -1813,10 +1813,9 @@
       ]
     },
     "access": "limited",
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_Springs_Makuhari.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_Springs_Makuhari.jpg?width=500",
-    "photoCredit": "掬茶／CC BY-SA 3.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Hotel_Springs_Makuhari.jpg",
+    "photoPath": "photos/hotel-springs-makuhari/01.jpg",
+    "photoThumb": "photos/hotel-springs-makuhari/thumb.jpg",
+    "photoCredit": "MAZZEL公式YouTube「BANQUET BANG」MV",
     "embeds": [
       {
         "type": "youtube",
