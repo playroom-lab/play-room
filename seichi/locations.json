@@ -34,10 +34,9 @@
         "ステージ跡など見学ルート外は立入禁止"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Inside_of_the_Oya_History_Museum_20251012b.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Inside_of_the_Oya_History_Museum_20251012b.jpg?width=500",
-    "photoCredit": "掬茶／CC BY-SA 4.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_of_the_Oya_History_Museum_20251012b.jpg",
+    "photoPath": "photos/oya-museum/01.jpg",
+    "photoThumb": "photos/oya-museum/thumb.jpg",
+    "photoCredit": "MAZZEL公式YouTube「The Voice」Dance Performance Video",
     "embeds": [
       {
         "type": "youtube",
