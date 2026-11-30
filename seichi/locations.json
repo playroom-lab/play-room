@@ -2310,7 +2310,14 @@
         "札幌場外市場の中のラーメン店。開店前から行列ができる",
         "市場の通路をふさがないように並ぶ"
       ]
-    }
+    },
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/Df0xblwPrcu/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "yonemoto-coffee-kiyosumi",
