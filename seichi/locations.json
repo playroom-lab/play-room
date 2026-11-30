@@ -176,10 +176,9 @@
         "祈りの場なので、礼拝中の撮影はしない"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Yodobashi_Church.JPG?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Yodobashi_Church.JPG?width=500",
-    "photoCredit": "Evangelical／CC BY-SA 3.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Yodobashi_Church.JPG",
+    "photoPath": "photos/yodobashi-church/01.jpg",
+    "photoThumb": "photos/yodobashi-church/thumb.jpg",
+    "photoCredit": "MAZZEL公式YouTube「Only You」MV",
     "embeds": [
       {
         "type": "youtube",
