@@ -1039,11 +1039,21 @@
     },
     "embeds": [
       {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DN43iQnif3U/",
+        "title": "初原ぼっちの学校の公式Instagram"
+      },
+      {
         "type": "youtube",
         "id": "LVSrZ3JIor0",
         "title": "映画『アオショー！』予告"
       }
-    ]
+    ],
+    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Ibaraki_prefectural_route_325_%28Hitachidaigo-teishajo_line%29_in_Daigo%2CDaigo_town.JPG?width=1280",
+    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ibaraki_prefectural_route_325_%28Hitachidaigo-teishajo_line%29_in_Daigo%2CDaigo_town.JPG?width=500",
+    "photoCredit": "小石川人晃／CC BY-SA 3.0（Wikimedia Commons）",
+    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Ibaraki_prefectural_route_325_%28Hitachidaigo-teishajo_line%29_in_Daigo%2CDaigo_town.JPG",
+    "photoNote": "周辺の様子"
   },
   {
     "id": "konosu-motearakawa-sakura",
@@ -1371,7 +1381,12 @@
         "id": "GfZbAnhAq_E",
         "title": "ドラマ『君がトクベツ』予告"
       }
-    ]
+    ],
+    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Misonoshirakoriver.jpg?width=1280",
+    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Misonoshirakoriver.jpg?width=500",
+    "photoCredit": "Missmikage／CC BY-SA 3.0（Wikimedia Commons）",
+    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Misonoshirakoriver.jpg",
+    "photoNote": "周辺の様子"
   },
   {
     "id": "cafe-giang-chinatown",
@@ -2192,7 +2207,12 @@
         "番組で食べたのはプルドポークのバーガー",
         "虎ノ門駅から徒歩圏"
       ]
-    }
+    },
+    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Toranomon_Hills_Station_Tower.jpg?width=1280",
+    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Toranomon_Hills_Station_Tower.jpg?width=500",
+    "photoCredit": "Syced／CC0（Wikimedia Commons）",
+    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Toranomon_Hills_Station_Tower.jpg",
+    "photoNote": "周辺の様子"
   },
   {
     "id": "budaejjigae-shinokubo",
@@ -2317,7 +2337,12 @@
         "url": "https://www.instagram.com/p/Df0xblwPrcu/",
         "title": "お店の公式Instagram"
       }
-    ]
+    ],
+    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/%E6%9C%AD%E5%B9%8C%E5%A0%B4%E5%A4%96%E5%B8%82%E5%A0%B4_-_panoramio.jpg?width=1280",
+    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/%E6%9C%AD%E5%B9%8C%E5%A0%B4%E5%A4%96%E5%B8%82%E5%A0%B4_-_panoramio.jpg?width=500",
+    "photoCredit": "Toshihiro Matsui／CC BY-SA 3.0（Wikimedia Commons）",
+    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%9C%AD%E5%B9%8C%E5%A0%B4%E5%A4%96%E5%B8%82%E5%A0%B4_-_panoramio.jpg",
+    "photoNote": "周辺の様子"
   },
   {
     "id": "yonemoto-coffee-kiyosumi",
