@@ -777,16 +777,16 @@
     },
     "embeds": [
       {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DYD_uR5kT2w/",
+        "title": "お店の公式Instagram"
+      },
+      {
         "type": "youtube",
         "id": "76lNhpUKrEc",
         "title": "So Strawberry（MV）"
       }
-    ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Maruyama-cho_Shibuya.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Maruyama-cho_Shibuya.jpg?width=500",
-    "photoCredit": "Joi／CC BY 2.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Maruyama-cho_Shibuya.jpg",
-    "photoNote": "周辺の様子"
+    ]
   },
   {
     "id": "osteria-azzurro",
@@ -1161,16 +1161,16 @@
     },
     "embeds": [
       {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/C5fCNGqS-vR/",
+        "title": "お店の公式Instagram"
+      },
+      {
         "type": "x",
         "url": "https://x.com/i/status/2112136689686872572",
         "title": "ヒルナンデス！公式告知"
       }
-    ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Ameyoko_Shopping_Streets%2C_Ueno_%2853416667926%29.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ameyoko_Shopping_Streets%2C_Ueno_%2853416667926%29.jpg?width=500",
-    "photoCredit": "Stephen Kelly／CC BY 2.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Ameyoko_Shopping_Streets%2C_Ueno_%2853416667926%29.jpg",
-    "photoNote": "周辺の様子"
+    ]
   },
   {
     "id": "inokashira-park-zoo",
@@ -1403,6 +1403,11 @@
     },
     "embeds": [
       {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DbhpPtFSbTk/",
+        "title": "お店の公式Instagram"
+      },
+      {
         "type": "youtube",
         "id": "gY5unuRi__c",
         "title": "めざましmedia「リポーターやってください」"
@@ -1412,12 +1417,7 @@
         "url": "https://x.com/cx_mezamashi/status/1983821185730093491",
         "title": "めざましテレビ公式X"
       }
-    ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Yokohama_Chinatown_35.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Yokohama_Chinatown_35.jpg?width=500",
-    "photoCredit": "Syced／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Yokohama_Chinatown_35.jpg",
-    "photoNote": "周辺の様子"
+    ]
   },
   {
     "id": "jukei-charo-chinatown",
@@ -1557,6 +1557,11 @@
     },
     "embeds": [
       {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/CdufBHQraUk/",
+        "title": "お店の公式Instagram"
+      },
+      {
         "type": "youtube",
         "id": "gY5unuRi__c",
         "title": "めざましmedia「リポーターやってください」"
@@ -1566,12 +1571,7 @@
         "url": "https://x.com/cx_mezamashi/status/1983821185730093491",
         "title": "めざましテレビ公式X"
       }
-    ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Yokohama_Chinatown_Street_Entrance_01.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Yokohama_Chinatown_Street_Entrance_01.jpg?width=500",
-    "photoCredit": "Tokyo538／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Yokohama_Chinatown_Street_Entrance_01.jpg",
-    "photoNote": "周辺の様子"
+    ]
   },
   {
     "id": "sun-lives-here-sangenjaya",
@@ -1605,11 +1605,13 @@
         "「飲むティラミス」は番組のメニュー"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/%E3%81%95%E3%82%93%E3%81%A1%E3%82%83_-_panoramio.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/%E3%81%95%E3%82%93%E3%81%A1%E3%82%83_-_panoramio.jpg?width=500",
-    "photoCredit": "Piccolo／CC BY 3.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:%E3%81%95%E3%82%93%E3%81%A1%E3%82%83_-_panoramio.jpg",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DgFjdR2j3vi/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "caldo-nishishinjuku",
@@ -1642,11 +1644,13 @@
         "行列ができやすい。予約できるか店に確認を"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Shopping_street%2C_Nishi-Shinjuku_20190419_1.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Shopping_street%2C_Nishi-Shinjuku_20190419_1.jpg?width=500",
-    "photoCredit": "DXR／CC BY-SA 4.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Shopping_street%2C_Nishi-Shinjuku_20190419_1.jpg",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DevgVdPSBxU/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "hakuzan-daimaru-tokyo",
@@ -1965,11 +1969,13 @@
         "回転寿司店。混む時間は順番待ちの列ができる"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Sappro_Street_Car_Yamahana_Jukujo_Station.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Sappro_Street_Car_Yamahana_Jukujo_Station.jpg?width=500",
-    "photoCredit": "Ozizo／パブリックドメイン（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Sappro_Street_Car_Yamahana_Jukujo_Station.jpg",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DIZ3RVjTLQN/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "sapporo-hitaru",
@@ -2187,11 +2193,13 @@
         "新大久保駅前のビル2階"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Shin-%C5%8Ckubo%2C_Tokyo_2011-11-23_%E6%9D%B1%E4%BA%AC_%E6%96%B0%E5%A4%A7%E4%B9%85%E4%BF%9D.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Shin-%C5%8Ckubo%2C_Tokyo_2011-11-23_%E6%9D%B1%E4%BA%AC_%E6%96%B0%E5%A4%A7%E4%B9%85%E4%BF%9D.jpg?width=500",
-    "photoCredit": "ウィキ太郎(WikiTaro)／パブリックドメイン（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Shin-%C5%8Ckubo%2C_Tokyo_2011-11-23_%E6%9D%B1%E4%BA%AC_%E6%96%B0%E5%A4%A7%E4%B9%85%E4%BF%9D.jpg",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/Da4GwB_z4iF/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "umisakura-michimaro",
@@ -2223,11 +2231,13 @@
         "夜は予約がおすすめ"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/JR_Sapporo_Sta04n3200.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/JR_Sapporo_Sta04n3200.jpg?width=500",
-    "photoCredit": "663highland／CC BY 2.5（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:JR_Sapporo_Sta04n3200.jpg",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/De5qPkkE6VD/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "tokuichi-jogai",
@@ -2294,11 +2304,13 @@
         "モーニングのベーコンエッグトーストも人気"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Kiyosumi_Garden_pond.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kiyosumi_Garden_pond.jpg?width=500",
-    "photoCredit": "JuicyTomato56／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Kiyosumi_Garden_pond.jpg",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DZ6kBPgFBak/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "k-nuts-kiyosumi",
@@ -2333,11 +2345,13 @@
         "ピーナッツバター生搾り体験あり"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Kiyosumi_Garden_5.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kiyosumi_Garden_5.jpg?width=500",
-    "photoCredit": "JuicyTomato56／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Kiyosumi_Garden_5.jpg",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DIigEUIy7dl/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "un-donut-kiyosumi",
@@ -2371,11 +2385,13 @@
         "売り切れ次第終了のことがあります"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukagawa_Edo_Museum.JPG?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukagawa_Edo_Museum.JPG?width=500",
-    "photoCredit": "Abasaa／パブリックドメイン（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Fukagawa_Edo_Museum.JPG",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DelI694o31d/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "yorimichi-stand",
@@ -2409,11 +2425,13 @@
         "KAIRYUは抹茶ラテ ドーナツセットを注文"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Toei_Kiyosumisirakawa_sta_003.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Toei_Kiyosumisirakawa_sta_003.jpg?width=500",
-    "photoCredit": "東京特許許可局／CC BY-SA 3.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Toei_Kiyosumisirakawa_sta_003.jpg",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DfCTzOPE-Kh/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "udonya-damon",
@@ -2447,11 +2465,13 @@
         "番組では「冷やしだもん」「バターコーヒーうどん」が登場"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Monzen-nakacho_Station_-_exit-3-2018-3-10.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Monzen-nakacho_Station_-_exit-3-2018-3-10.jpg?width=500",
-    "photoCredit": "Nesnad／CC BY 4.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Monzen-nakacho_Station_-_exit-3-2018-3-10.jpg",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "x",
+        "url": "https://x.com/damon_2_4/status/2019276524101538288",
+        "title": "お店の公式X"
+      }
+    ]
   },
   {
     "id": "fukagawa-iseya-honten",
@@ -2486,11 +2506,13 @@
         "深川不動堂・富岡八幡宮のすぐそば"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukagawa_Fudodo_Old_Main_Hall.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukagawa_Fudodo_Old_Main_Hall.jpg?width=500",
-    "photoCredit": "Tak1701d／CC BY-SA 3.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Fukagawa_Fudodo_Old_Main_Hall.jpg",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DfBCm2KzZAT/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "hanabana-monnaka",
@@ -2525,11 +2547,13 @@
         "週末は混むので早い時間が狙い目"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Approach_to_Fukagawa_Fudo-do_201409.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Approach_to_Fukagawa_Fudo-do_201409.jpg?width=500",
-    "photoCredit": "Tak1701d／パブリックドメイン（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Approach_to_Fukagawa_Fudo-do_201409.jpg",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DgGcMJmTIQN/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "punikko-ikebukuro-parco",
@@ -2563,11 +2587,13 @@
         "完全予約制のことがあるので公式で予約状況を確認"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Ikebukuro_PARCO_2017-10-26.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ikebukuro_PARCO_2017-10-26.jpg?width=500",
-    "photoCredit": "Asanagi／CC0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Ikebukuro_PARCO_2017-10-26.jpg",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/Df9m0mkNjLh/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "tokyo-disneyland",
@@ -2672,11 +2698,13 @@
         "RANはワイン・キッシュ・ステーキを食べた"
       ]
     },
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/Chuo-dori_Ginza.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Chuo-dori_Ginza.jpg?width=500",
-    "photoCredit": "Gary／CC BY-SA 2.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Chuo-dori_Ginza.jpg",
-    "photoNote": "周辺の様子"
+    "embeds": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DcGMvToEu2V/",
+        "title": "お店の公式Instagram"
+      }
+    ]
   },
   {
     "id": "ginza-hitsujiya-hanare",
@@ -2749,15 +2777,15 @@
     },
     "embeds": [
       {
+        "type": "instagram",
+        "url": "https://www.instagram.com/p/DdAYSzUEhrM/",
+        "title": "お店の公式Instagram"
+      },
+      {
         "type": "x",
         "url": "https://x.com/hirunandes_4ntv/status/2125212853741531559",
         "title": "ヒルナンデス！公式X（放送告知）"
       }
-    ],
-    "photoPath": "https://commons.wikimedia.org/wiki/Special:FilePath/JRE_Okachimachi_Station_north_exit.jpg?width=1280",
-    "photoThumb": "https://commons.wikimedia.org/wiki/Special:FilePath/JRE_Okachimachi_Station_north_exit.jpg?width=500",
-    "photoCredit": "PRiMENON／CC BY-SA 3.0（Wikimedia Commons）",
-    "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:JRE_Okachimachi_Station_north_exit.jpg",
-    "photoNote": "周辺の様子"
+    ]
   }
 ]
