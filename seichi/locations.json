@@ -680,53 +680,6 @@
     ]
   },
   {
-    "id": "hifi-disco-bar-chaos",
-    "name": "Hi-Fi Disco Bar Chaos",
-    "prefecture": "東京都",
-    "city": "渋谷区",
-    "category": "mv",
-    "relatedWorks": [
-      "So Strawberry"
-    ],
-    "members": [],
-    "addressOrArea": "東京都渋谷区円山町9-3 NEXUS MARUYAMA 2階",
-    "lat": 35.6575,
-    "lng": 139.6955,
-    "sourceUrls": [
-      "https://baby-blue-eyes56.com/mv-mazzel-so-strawberry/",
-      "https://ks-spice.net/bmsg/28602/"
-    ],
-    "notes": "「So Strawberry」MV冒頭のバーシーン。ファンまとめが店内外観・内装の視覚照合で特定。公式Location行は未確認のためmedium。",
-    "visitTips": "お酒を出すバーで夜だけの営業／音楽を聴く店なので、大声や長時間の撮影は控える",
-    "confidence": "medium",
-    "access": "limited",
-    "visit": {
-      "status": "limited",
-      "hours": "20:00〜翌3:00",
-      "closed": "月・火曜",
-      "notes": [
-        "お酒を出すバーで夜だけの営業",
-        "音楽を聴く店なので、大声や長時間の撮影は控える"
-      ]
-    },
-    "embeds": [
-      {
-        "type": "instagram",
-        "url": "https://www.instagram.com/p/DYD_uR5kT2w/",
-        "title": "お店の公式Instagram"
-      },
-      {
-        "type": "youtube",
-        "id": "76lNhpUKrEc",
-        "title": "So Strawberry（MV）"
-      }
-    ],
-    "photoPath": "photos/hifi-disco-bar-chaos/01.jpg",
-    "photoThumb": "photos/hifi-disco-bar-chaos/thumb.jpg",
-    "photoCredit": "MAZZEL公式YouTube「So Strawberry」MV",
-    "photoSourceUrl": "https://www.youtube.com/watch?v=76lNhpUKrEc"
-  },
-  {
     "id": "osteria-azzurro",
     "name": "オステリア アズーロ",
     "prefecture": "東京都",
