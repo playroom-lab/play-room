@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAZZEL音楽ガチャ｜PLAY ROOM</title>
+<meta name="description" content="パックを開けると、MAZZELの曲が1曲。そのままSpotifyで聴ける音楽ガチャ。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PLAY ROOM">
+<meta property="og:title" content="MAZZEL音楽ガチャ｜PLAY ROOM">
+<meta property="og:description" content="パックを開けると、MAZZELの曲が1曲。そのままSpotifyで聴ける音楽ガチャ。">
+<meta property="og:url" content="https://playroom-lab.github.io/play-room/music-gacha/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: PLAY ROOM と同じ、紙とペンの手づくり感
+IDEA: fm-random の音楽ガチャ。袋を破ると曲カードが1枚、その下でSpotifyが鳴る
+PICTURE: 影つきの銀袋 → 曲カード → Spotifyプレーヤー
+COLOUR and TYPE: PLAY ROOM の paper/ink/pink/violet、Zen Kaku Gothic New + Klee One
+LAYOUT: ナビ → 見出し → 袋（カード＋プレーヤー）→ 今日の一曲 → コレクション
+*/
+:root{color-scheme:light dark;--paper:light-dark(#f7f5ed,#1f1d29);--ink:light-dark(#282536,#f3f0e6);--muted:light-dark(#625f6d,#b9b4c4);
+--card:light-dark(#fff,#2b2838);--pink:light-dark(#ffd5df,#7a3c55);--violet:light-dark(#ded7ff,#4a4070);--lime:light-dark(#dcefa5,#4d5a2a);--line:light-dark(#d5d1d9,#3e3a4c);
+--hand:'Klee One','Hiragino Sans',sans-serif;--font:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.7;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,.pack:focus-visible{outline:3px solid #8051bd;outline-offset:4px}
+.wrap{width:min(100% - 40px,640px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:14px;font-weight:700;letter-spacing:.045em;text-decoration:none}
+.back{font-family:var(--hand);font-weight:600;font-size:14px;border-bottom:1px solid var(--ink);text-decoration:none}
+.label{display:inline-block;margin:40px 0 12px;padding:3px 10px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:700;letter-spacing:.12em;transform:rotate(-3deg)}
+h1{margin:0;font-size:clamp(32px,8vw,46px);font-weight:900;line-height:1.2}
+h1 span{position:relative;isolation:isolate}
+h1 span:after{content:'';position:absolute;z-index:-1;left:-2%;right:-2%;bottom:7%;height:24%;background:var(--pink);transform:rotate(-1.8deg)}
+.note{margin:12px 0 0;font-family:var(--hand);font-weight:600}
+.meter{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:14px;color:var(--muted)}
+.bar{flex:1;max-width:220px;height:8px;border:1.5px solid var(--ink);border-radius:9px;overflow:hidden;background:var(--card)}
+.bar i{display:block;height:100%;width:0;background:var(--violet);transition:width .5s}
+</style>
+<nav class="nav"><a class="brand" href="../">PLAY ROOM</a><a class="back" href="../">遊び場にもどる</a></nav>
+<p class="label">MUSIC GACHA</p>
+<h1><span>MAZZEL</span>音楽ガチャ</h1>
+<p class="note">袋を破ると、MAZZELの曲が1曲。そのままSpotifyで聴けます。</p>
+<div class="meter"><div class="bar"><i id="barFill"></i></div><span id="meterTxt"></span></div>
+
+<style>
+.stage{margin:28px 0 0;display:grid;justify-items:center;gap:16px;min-height:430px}
+.pack{width:220px;height:310px;position:relative;border:1.5px solid var(--ink);border-radius:8px;box-shadow:5px 6px 0 var(--ink);cursor:pointer;
+background:linear-gradient(115deg,#e9e9ef 0%,#fbfbff 30%,#c9cad6 52%,#f3f3f8 70%,#d6d7e2 100%);touch-action:manipulation;transition:transform .18s}
+.pack:hover{transform:translateY(-3px) rotate(-1deg)}
+.pack:active{transform:translate(3px,3px);box-shadow:2px 3px 0 var(--ink)}
+.crimp{position:absolute;left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,rgba(40,37,54,.18) 0 3px,transparent 3px 7px)}
+.crimp.t{top:0;border-bottom:1.5px dashed var(--ink)}.crimp.b{bottom:0}
+.pface{position:absolute;inset:18px 0;display:grid;place-content:center;gap:6px;text-align:center;color:#282536}
+.pface small{font-family:'Klee One',sans-serif;font-weight:600;font-size:13px}
+.pface b{font-size:30px;font-weight:900;letter-spacing:.02em}
+.pface .seal{justify-self:center;margin-top:8px;background:#ffd5df;border:1.5px solid #282536;padding:2px 12px;font-size:13px;font-weight:700;transform:rotate(-3deg)}
+.cut{position:absolute;left:-14px;top:26px;font-family:var(--hand);font-size:13px;font-weight:600;color:var(--muted);transform:rotate(-8deg)}
+.pack.tear .crimp.t{animation:tear .45s forwards}
+@keyframes tear{to{transform:translate(60px,-40px) rotate(14deg);opacity:0}}
+.pack.gone{animation:gone .45s .35s forwards}
+@keyframes gone{to{transform:translateY(80px) scale(.85);opacity:0}}
+.btn{min-height:48px;padding:0 22px;border-radius:5px;border:1.5px solid var(--ink);background:var(--card);box-shadow:3px 4px 0 var(--ink);font-weight:700}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 2px 0 var(--ink)}
+.btn.main{background:var(--pink)}
+.hint{font-family:var(--hand);font-weight:600;font-size:14px;color:var(--muted);margin:0}
+</style>
+<section class="stage" id="stage" aria-live="polite">
+  <div class="pack" id="pack" role="button" tabindex="0" aria-label="袋を破って開ける">
+    <div class="crimp t"></div><div class="crimp b"></div>
+    <div class="pface"><small>1曲入り</small><b>MAZZEL</b><small>MUSIC PACK</small><span class="seal">タップで開封</span></div>
+  </div>
+  <p class="hint" id="hint">袋をタップして開けてね</p>
+</section>
+
+<style>
+.card{width:200px;aspect-ratio:5/6.4;background:var(--rim);border:1.5px solid var(--ink);border-radius:8px;box-shadow:5px 6px 0 var(--ink);padding:10px;position:relative;animation:flip .7s cubic-bezier(.2,1.2,.4,1)}
+@keyframes flip{from{transform:rotateY(160deg) scale(.7);opacity:0}}
+.card .in{height:100%;background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:14px;display:flex;flex-direction:column}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.rar{padding:0 8px;border:1.5px solid var(--ink);background:var(--rim);color:#282536;font-size:12px;font-weight:900}
+.card .ttl{margin:auto 0;font-size:26px;font-weight:900;line-height:1.2;overflow-wrap:anywhere;text-wrap:balance}
+.card .foot{font-family:var(--hand);font-weight:600;font-size:13px;color:var(--muted)}
+.card .new{position:absolute;top:-12px;right:-12px;background:#ffd5df;color:#282536;border:1.5px solid #282536;font-size:13px;font-weight:900;padding:2px 10px;transform:rotate(8deg)}
+.r-N{--rim:#efece4}.r-R{--rim:#cfe3ff}.r-SR{--rim:#ffe58a}
+.r-SSR{--rim:linear-gradient(135deg,#ffd5df,#ded7ff,#cfe3ff,#dcefa5,#ffe58a)}
+.player{width:min(100%,420px);border-radius:12px;overflow:hidden;min-height:152px;background:var(--card);border:1.5px solid var(--ink)}
+.player iframe{display:block;width:100%;height:152px;border:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+</style>
+
+<style>
+h2{font-size:clamp(22px,5vw,28px);font-weight:900;margin:0}
+.daily{margin:44px 0 0;background:var(--card);border:1.5px solid var(--ink);border-radius:5px;box-shadow:4px 5px 0 var(--ink);padding:22px}
+.daily p{margin:6px 0 0;font-family:var(--hand);font-weight:600;color:var(--muted)}
+.daily .btn{margin-top:14px}
+.daily .got{margin-top:12px;font-size:20px;font-weight:900}
+.daily .player{margin-top:12px}
+</style>
+<section class="daily" id="daily">
+  <h2>今日の一曲</h2>
+  <p id="dDate"></p>
+  <div id="dBody"></div>
+</section>
+
+<style>
+.col{margin:44px 0 0}
+.colhead{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tabs button{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:5px;background:var(--card);font-weight:700;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.item{background:var(--card);border:1.5px solid var(--ink);border-radius:5px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.item .meta{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.item b{font-size:15px;overflow-wrap:anywhere}
+button.item:hover{background:var(--pink)}
+.item.lock{border-style:dashed;color:var(--muted)}
+.item.lock b{letter-spacing:.15em}
+.empty{font-family:var(--hand);font-weight:600;color:var(--muted)}
+.reset{margin-top:18px;background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;min-height:44px}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.confirm.show{display:flex}
+.confirm button{min-height:40px;padding:0 14px;border:1.5px solid var(--ink);border-radius:5px;background:var(--card);font-weight:700}
+footer{margin:48px 0 40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer p{margin:4px 0}
+</style>
+<section class="col" id="collection">
+  <div class="colhead">
+    <h2>コレクション</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="got" id="tGot">開封した曲</button>
+      <button role="tab" aria-selected="false" data-t="lock" id="tLock">未開封</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <button class="reset" id="resetBtn">コレクションをリセット</button>
+  <div class="confirm" id="confirm">本当に全部消しますか？<button id="yesReset">消す</button><button id="noReset">やめる</button></div>
+</section>
+
+<footer>
+  <p>再生はSpotifyの埋め込みプレーヤーです。Spotifyにログインしていないブラウザでは試聴（30秒）になります。</p>
+  <p>レアリティは演出で、曲の人気とは関係ありません。MAZZEL・BMSG公式とは関係のない非公式ファンメイドです。</p>
+</footer>
+</div>
+
+<script>
+{
+/* [曲名, SpotifyトラックID] 収録順は公式プレイリスト「ALL of MAZZEL」の新しい順 */
+const SONGS=[
+["So Strawberry","7HCF3X5g3WjQEhZiAm6WNf"],["The Voice","0LvtYkJSXFdZLXAKrQjpdu"],["Clover","1Scf5qms06gPWSHkeuc3RL"],
+["MAKERZ","1WOcN3o5Dh8rKo5XTDv8A2"],["T.O.P","3j3VqO1lxOvHU1tq3OOncn"],["Get Up And Dance","2IUGAOZ5cPW33dWkHhP6Tb"],
+["BANQUET BANG","151HCBi3kmWRVSpSKo0fdX"],["Only You","02tUwSRyXj8fJkYdmYu3Nh"],["Trap","3Oftm2skZTLoKMZcxrZ1xM"],
+["DANGER","5JrBTd540HVVYxmQ8s3RNF"],["King Kila Game","2fuUnp8GTH9IBhm5xgtnlO"],["J.O.K.E.R.","4daDy382VP0ShemgIM1At2"],
+["I’m yours, You’re mine","2H3MiLnZLmSTkciCmxIepS"],["to me","3pykHwMxPrCjKIS5jMcADR"],["Seaside Story","7eXrgvDmdJfSAmwdVifFsG"],
+["Counterattack","39Jr3uGUyooQvBEOF1vyo4"],["Parade","2q6CjXRZFg3as6TZtskrmS"],["Ain’t no fun","3JiEU6gsQLj0vigIeI4Ble"],
+["ICE feat. REIKO","6zac62mblxAmbgVkqBQKCB"],["MISSION","39sUynK7D9YwSbYyr9N0kB"],["Carnival","77iRnHur81tqHQiTX5yt5Y"],
+["LIGHTNING","6lKrLoqWrWyFCdSE8ahFbP"],["Fire","572p7TSIZlvbUX4bs3rRa2"],["Holiday","1UmQThfjjz8X1FM78exQHz"],
+["Vivid","1hbmVlThIqnxwhtEV6Uk1B"],["CAME TO DANCE","4V0AGALekozHC1AwpKhPB4"],["Fantasy","5RwGJBR5y1UI9xLDxUZ3Sg"]
+];
+const RAR=[["SSR",5],["SR",15],["R",30],["N",50]],RANK={N:0,R:1,SR:2,SSR:3};
+const KEY="playroom-music-gacha-v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId=Object.fromEntries(SONGS.map((s,i)=>[s[1],i]));
+let st={got:{},order:[],daily:null};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.got)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const rollRar=()=>{let r=Math.random()*100;for(const [k,w] of RAR){if((r-=w)<0)return k}return "N"};
+const no=id=>String(byId[id]+1).padStart(2,"0");
+const player=id=>`<div class="player"><iframe title="Spotifyプレーヤー" src="https://open.spotify.com/embed/track/${id}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>`;
+
+function add(id,rar){
+  const isNew=!st.got[id],g=st.got[id]||{n:0,best:"N"};
+  g.n++;if(RANK[rar]>RANK[g.best])g.best=rar;st.got[id]=g;
+  st.order=[id,...st.order.filter(x=>x!==id)];save();return isNew;
+}
+const cardHTML=(s,rar,isNew)=>`<div class="card r-${rar}">${isNew?'<span class="new">NEW!</span>':''}<div class="in">
+<div class="top"><span>No.${no(s[1])} / ${SONGS.length}</span><span class="rar">${rar}</span></div>
+<div class="ttl">${esc(s[0])}</div><div class="foot">MAZZEL</div></div></div>`;
+
+/* 袋 */
+const stage=$("stage"),packHTML=stage.innerHTML;let busy=false;
+function bindPack(){
+  const p=$("pack");
+  p.addEventListener("click",openPack);
+  p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPack()}});
+}
+function openPack(){
+  if(busy)return;busy=true;
+  const p=$("pack");p.classList.add("tear","gone");$("hint").textContent="";
+  setTimeout(()=>{
+    const s=SONGS[Math.random()*SONGS.length|0],r=rollRar(),isNew=add(s[1],r);
+    stage.innerHTML=cardHTML(s,r,isNew)+player(s[1])+`<div class="row"><button class="btn main" id="again">もう1袋あける</button></div>`;
+    $("again").addEventListener("click",()=>{stage.innerHTML=packHTML;bindPack();busy=false;$("pack").focus()});
+    render();
+  },800);
+}
+bindPack();
+
+/* 今日の一曲 */
+function dailySong(d){let h=7;for(const c of "mazzel"+d)h=(h*31+c.charCodeAt(0))>>>0;return SONGS[h%SONGS.length]}
+function renderDaily(){
+  const d=today(),[y,m,dd]=d.split("-");
+  $("dDate").textContent=`${y}年${+m}月${+dd}日・1日1回、みんな同じ曲が出ます`;
+  if(st.daily&&st.daily.date===d&&byId[st.daily.id]!==undefined){
+    const s=SONGS[byId[st.daily.id]];
+    $("dBody").innerHTML=`<div class="got">${esc(s[0])}</div>`+player(s[1]);
+  }else{
+    $("dBody").innerHTML=`<button class="btn main" id="dBtn">今日の一曲を開ける</button>`;
+    $("dBtn").addEventListener("click",()=>{const s=dailySong(d);st.daily={date:d,id:s[1]};add(s[1],"SR");renderDaily();render()});
+  }
+}
+
+/* コレクション */
+let tab="got";
+function render(){
+  const n=SONGS.filter(s=>st.got[s[1]]).length;
+  $("meterTxt").textContent=`${n} / ${SONGS.length} 曲`;
+  $("barFill").style.width=(n/SONGS.length*100)+"%";
+  $("tGot").textContent=`開封した曲 ${n}`;$("tLock").textContent=`未開封 ${SONGS.length-n}`;
+  let h;
+  if(tab==="got"){
+    h=st.order.filter(id=>byId[id]!==undefined).map(id=>{const s=SONGS[byId[id]],g=st.got[id];
+      return `<button class="item" data-id="${s[1]}"><span class="meta"><span>No.${no(id)}</span><span class="rar r-${g.best}">${g.best}</span><span>×${g.n}</span></span><b>${esc(s[0])}</b></button>`}).join("")
+      ||'<p class="empty">まだ何も開けていません。袋を破ってみよう。</p>';
+  }else{
+    h=SONGS.filter(s=>!st.got[s[1]]).map(s=>`<div class="item lock"><span class="meta">No.${no(s[1])}</span><b>${esc(s[0][0])}${"・".repeat(Math.min(5,Math.max(2,s[0].length/3|0)))}</b></div>`).join("")
+      ||'<p class="empty">全曲コンプリート！</p>';
+  }
+  $("grid").innerHTML=h;
+}
+$("grid").addEventListener("click",e=>{
+  const b=e.target.closest("button.item");if(!b)return;
+  const s=SONGS[byId[b.dataset.id]],g=st.got[s[1]];
+  stage.innerHTML=cardHTML(s,g.best,false)+player(s[1])+`<div class="row"><button class="btn main" id="again">袋をあける</button></div>`;
+  $("again").addEventListener("click",()=>{stage.innerHTML=packHTML;bindPack();busy=false});
+  busy=true;stage.scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.t;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));render()}));
+$("resetBtn").addEventListener("click",()=>$("confirm").classList.add("show"));
+$("noReset").addEventListener("click",()=>$("confirm").classList.remove("show"));
+$("yesReset").addEventListener("click",()=>{st={got:{},order:[],daily:null};save();$("confirm").classList.remove("show");renderDaily();render()});
+
+renderDaily();render();
+}
+</script>
+</body>
+</html>
