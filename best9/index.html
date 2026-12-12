@@ -104,6 +104,7 @@
   .photo-option{position:relative;padding:3px;border:1.5px solid var(--line);border-radius:3px;background:var(--paper);cursor:pointer}
   .photo-option img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top}
   .photo-option.wide img{aspect-ratio:16/9}
+  .photo-cap{display:block;padding:4px 2px 2px;font-size:.6875rem;font-weight:700;line-height:1.3;color:var(--ink);text-align:left;overflow-wrap:anywhere}
   .photo-option.is-selected{border-color:var(--ink);box-shadow:3px 4px 0 var(--berry)}
   .photo-option.is-selected::after{content:"✓";position:absolute;right:4px;top:4px;width:22px;height:22px;display:grid;place-items:center;background:var(--lime);border:1.5px solid var(--ink);font-size:12px;font-weight:900;border-radius:50%}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -201,8 +202,60 @@ var imageCounts = {
   ryuki: 15, takuto: 15, hayato: 15, eiki: 15
 };
 
+/* 全体集合写真（2026年の衣装）。17〜62 は撮影日の古い順。結果画像では集合のコマの下に名前を出す */
+var GROUP_NEW_FIRST = 17, GROUP_NEW_LAST = 62;
+var GROUP_NAMES = {
+  17: "Only You Mini Live 広島",
+  18: "Only You Mini Live 高松",
+  19: "Only You Mini Live 東京",
+  20: "Only You Mini Live 愛知",
+  21: "Only You Mini Live 福岡",
+  22: "Only You Mini Live 新潟",
+  23: "Only You Mini Live 大阪",
+  24: "Only You Mini Live 仙台",
+  25: "Banquet ジャケット写真",
+  26: "プレミアMelodiX!",
+  27: "あさイチ",
+  28: "夜の音",
+  29: "THE MUSIC DAY 2026",
+  30: "BEAT AX",
+  31: "音楽の日2026",
+  32: "OSAKA GIGANTIC MUSIC FESTIVAL",
+  33: "CANNONBALL外伝2026",
+  34: "ノンストップ!",
+  35: "SUMMER SONIC 2026 東京",
+  36: "SUMMER SONIC 2026 大阪",
+  37: "CDTVライブ!ライブ! 8月",
+  38: "ASUTO MUSIC PARK",
+  39: "CDTV 秋の大感謝祭2026",
+  40: "FEST. INAZUMA 2026",
+  41: "マグロック",
+  42: "CDTVライブ!ライブ! 10月",
+  43: "2nd Fan Meeting 東京",
+  44: "2nd Fan Meeting 札幌",
+  45: "2nd Fan Meeting 函館",
+  46: "うたコン",
+  47: "2nd Fan Meeting 福島",
+  48: "2nd Fan Meeting 宮城",
+  49: "2nd Fan Meeting 新潟",
+  50: "バズリズム02",
+  51: "2nd Fan Meeting 岡山",
+  52: "2nd Fan Meeting 広島",
+  53: "テレ朝ドリフェス2026",
+  54: "2nd Fan Meeting 兵庫",
+  55: "2nd Fan Meeting 大阪",
+  56: "ベストアーティスト2026",
+  57: "2nd Fan Meeting 埼玉",
+  58: "2nd Fan Meeting 群馬",
+  59: "2nd Fan Meeting 栃木",
+  60: "2nd Fan Meeting 福岡",
+  61: "2nd Fan Meeting 愛知 客席",
+  62: "2nd Fan Meeting 愛知"
+};
+function groupName(choice) { return GROUP_NAMES[choice] || ""; }
+
 /* ---------- 状態 ---------- */
-var selection = cells.map(function(cell){ return cell.member === "group" ? 16 : "new3"; }); // Groupは16枚目の最新画像を初期表示
+var selection = cells.map(function(cell){ return cell.member === "group" ? GROUP_NEW_LAST : "new3"; }); // Groupはいちばん新しい集合写真を初期表示
 var currentCellIndex = null;
 var lastFocused = null;
 
@@ -245,7 +298,7 @@ function init() {
 function fileName(num) { return String(num).padStart(2, "0") + ".png"; }
 function isNewChoice(choice) { return typeof choice === "string" && choice.indexOf("new") === 0; }
 function srcForChoice(member, choice) {
-  if (member === "group" && choice === 16) return "https://raw.githubusercontent.com/rikomuze/mazzel-best-visual/main/images/group/16.jpg";
+  if (member === "group" && choice >= 16) return "https://raw.githubusercontent.com/rikomuze/mazzel-best-visual/main/images/group/" + choice + ".jpg";
   if (isNewChoice(choice)) return "https://raw.githubusercontent.com/rikomuze/mazzel-best-visual/main/images/new-20260918/" + member + "-" + choice.slice(3) + ".png";
   return "https://raw.githubusercontent.com/rikomuze/mazzel-best-visual/main/images/" + member + "/" + fileName(choice);
 }
@@ -255,7 +308,11 @@ function objectPositionFor(choice) {
 function choicesFor(member) {
   var existing = [15];
   for (var i = 1; i <= 14; i++) existing.push(i);
-  if (member === "group") return [16].concat(existing);
+  if (member === "group") {
+    var g = [];
+    for (var n = GROUP_NEW_LAST; n >= GROUP_NEW_FIRST; n--) g.push(n);   // 新しい順
+    return g.concat([16], existing);
+  }
   return ["new3", "new2", "new1"].concat(existing);
 }
 /* 軽量化: サイト内の WebP 版(../assets/fast-img.js)で読む。失敗したら元画像に自動で戻る */
@@ -343,6 +400,13 @@ function openPicker(index) {
       var _fb = img.onerror; img.onerror = function(){ var o = origOf(img.src); if (o !== img.src) { img.src = o; } else { button.style.display = "none"; } };
       if (num === selection[index]) button.classList.add("is-selected");
       button.appendChild(img);
+      if (member === "group" && groupName(num)) {
+        var cap = document.createElement("span");
+        cap.className = "photo-cap";
+        cap.textContent = groupName(num);
+        button.appendChild(cap);
+        img.alt = "MAZZEL " + groupName(num);
+      }
       button.addEventListener("click", function () {
         selection[currentCellIndex] = num;
         updateCellImage(currentCellIndex);
@@ -510,7 +574,22 @@ async function createSheetCanvas() {
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
     var name = cell.name.split("").join("\u2009");
-    ctx.fillText(name, x + cw / 2, zoneY + ch + 9);
+    var gname = isGroup ? groupName(selection[index]) : "";
+    if (!gname) {
+      ctx.fillText(name, x + cw / 2, zoneY + ch + 9);
+    } else {
+      /* 集合のコマ：「MAZZEL  撮影したイベント名」。長い名前は字を小さくして1行に収める */
+      var gap = 12, fs = 16, nameW = ctx.measureText(name).width, gw;
+      do { ctx.font = "700 " + fs + "px " + GOTHIC; gw = ctx.measureText(gname).width; fs--; } while (nameW + gap + gw > cw - 8 && fs >= 11);
+      var startX = x + cw / 2 - (nameW + gap + gw) / 2;
+      ctx.textAlign = "left";
+      ctx.font = "900 19px " + GOTHIC;
+      ctx.fillText(name, startX, zoneY + ch + 9);
+      ctx.font = "700 " + (fs + 1) + "px " + GOTHIC;
+      ctx.fillStyle = "rgba(40,37,54,.75)";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(gname, startX + nameW + gap, zoneY + ch + 9 + 19 * 0.86);
+    }
     ctx.restore();
   });
 
@@ -547,12 +626,18 @@ async function createSheetCanvas() {
 /* 画像は裏で先に作っておく（押したらすぐシェアできるように） */
 var prep = window.PRshare && PRshare.prepare ? PRshare.prepare(function () { return createSheetCanvas().then(canvasToBlob); }) : null;
 if (prep) prep.invalidate(1500);
+function shareText() {
+  var gi = cells.findIndex(function (c) { return c.member === "group"; });
+  var g = gi >= 0 ? groupName(selection[gi]) : "";
+  return g ? "MAZZELの最強9マス（アー写編）を作ったよ\n集合写真：" + g + "\n#最強9マス #PLAYROOM"
+           : "MAZZELの最強9マス（アー写編）を作ったよ #最強9マス #PLAYROOM";
+}
 function saveImage() {
   PRshare.open({
     make: function () { return prep ? prep.get() : createSheetCanvas().then(canvasToBlob); },
     name: "mazzel-best-visual-9.png",
     title: "最強9マス アー写",
-    text: "MAZZELの最強9マス（アー写編）を作ったよ #最強9マス #PLAYROOM",
+    text: shareText(),
     url: "https://playroom-lab.github.io/play-room/best9/"
   });
 }
