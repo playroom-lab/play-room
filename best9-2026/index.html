@@ -206,11 +206,11 @@ var imageCounts = {
 /* ---------- 状態 ---------- */
 /* 選べる写真（2026年のもの）。キーの頭の文字で写真の場所が決まる。
    a〜 / n〜 … アー写（mazzel-best-visual）。n3 Touch・n2 PHOTO BOOK・n1 BMSG FES’26・a15 So Strawberry・a01 Get Up And Dance・a02 BANQUET BANG
-   p〜      … パフォ衣装（mazzel-best-visual-performance）。新しい順に p26 〜 p13 と p06（07〜11 は2025年のもの、12 は使わない）
+   p〜      … パフォ衣装（mazzel-best-visual-performance）。パフォ衣装編と同じ並びで p26 〜 p13、p01 〜 p06（07〜11 は2025年のもの、12 は使わない）
    集合は、パフォ衣装の集合写真のうち2026年の衣装（group/22 〜 10）。投稿文の衣装名は ../assets/costumes.js の同じキーを使う */
 var MEMBER_PHOTOS = ["n3", "n2", "n1", "a15", "a01", "a02",
   "p26", "p25", "p24", "p23", "p22", "p20", "p21", "p19", "p13", "p14", "p15", "p16", "p17", "p18",
-  "p06"];
+  "p01", "p02", "p03", "p04", "p05", "p06"];
 var GROUP_PHOTOS = [22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10];
 var selection = cells.map(function(cell){ return choicesFor(cell.member)[0]; }); // 初期表示は先頭の写真
 var currentCellIndex = null;
