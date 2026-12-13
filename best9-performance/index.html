@@ -172,7 +172,7 @@
 
 <script src="../assets/fast-img.js"></script>
 <script src="../assets/share.js?v=20261129s"></script>
-<script src="../assets/costumes.js?v=20261130"></script>
+<script src="../assets/costumes.js?v=20261213"></script>
 <script>
 var SHEET_W = 420, THUMB_W = 180; // 画面の写真サイズ(初回描画より前に決めておく)
 /* =====================================================================
@@ -184,7 +184,7 @@ var SHEET_W = 420, THUMB_W = 180; // 画面の写真サイズ(初回描画より
 (function () {
 "use strict";
 
-/* ---------- データ：パフォーマンス衣装編も https://raw.githubusercontent.com/rikomuze/mazzel-best-visual-performance/main/images/メンバー/01〜11・13〜23.png（集合は group/01〜22.png）を読む ---------- */
+/* ---------- データ：パフォーマンス衣装編も https://raw.githubusercontent.com/rikomuze/mazzel-best-visual-performance/main/images/メンバー/01〜11・13〜26.png（集合は group/01〜22.png）を読む ---------- */
 var cells = [
   { member: "kairyu", name: "KAIRYU" },
   { member: "naoya",  name: "NAOYA" },
@@ -203,8 +203,8 @@ var imageCounts = {
 };
 
 /* ---------- 状態 ---------- */
-/* 選べる写真。メンバーは新しい順（23 → 22 → 20・21 → 19 → 13〜18）を先頭に、01〜11 が続く。12 は使わない。集合は新しい順（22 → 10）のあとに 09・01〜08。 */
-var MEMBER_PHOTOS = [23, 22, 20, 21, 19, 13, 14, 15, 16, 17, 18, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+/* 選べる写真。メンバーは新しい順（26 → 25 → 24 → 23 → 22 → 20・21 → 19 → 13〜18）を先頭に、01〜11 が続く。12 は使わない。集合は新しい順（22 → 10）のあとに 09・01〜08。 */
+var MEMBER_PHOTOS = [26, 25, 24, 23, 22, 20, 21, 19, 13, 14, 15, 16, 17, 18, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 var GROUP_PHOTOS = [22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 1, 2, 3, 4, 5, 6, 7, 8];   // 10〜22 は2026年の衣装（撮影日の古い順に番号）
 var selection = cells.map(function(cell){ return choicesFor(cell.member)[0]; }); // 初期表示は先頭の写真
 var currentCellIndex = null;
