@@ -17,7 +17,7 @@ const nums = n => Array.from({length:n}, (_, k) => String(k + 1).padStart(2, '0'
 // アー写編の写真（01〜18）は mazzel-gacha に入っている。ここではパフォ衣装編を足す
 const PERF = 'https://raw.githubusercontent.com/rikomuze/mazzel-best-visual-performance/main/images/';
 const PERF_MEMBER = ['13','14','15','16','17','18','01','02','03','04','05','06','07','08','09','10','11','19','20','21','22','23']; // 12枚目は使わない。新しい写真は必ず末尾に足す
-const PERF_GROUP = nums(9);
+const PERF_GROUP = nums(22); // 10〜22 は2026年の衣装。新しい写真は必ず末尾に足す
 const NAMES = ['KAIRYU','NAOYA','RAN','SEITO','RYUKI','TAKUTO','HAYATO','EIKI'];
 const MEMBERS = NAMES.map((name, i) => ({
   id: 'mazzel-' + name.toLowerCase(), name, order: i, secret: false,
@@ -644,7 +644,7 @@ function renderSettings(el) {
     <div class="field"><label for="rate">シークレット排出率：<b id="rv">${roomDoc.secretRate}%</b></label><input type="range" id="rate" min="0" max="20" value="${roomDoc.secretRate}" ${owner ? '' : 'disabled'}></div>
     ${owner && mode === 'room' ? `<h2>開封所を作った人用</h2><div class="actions" style="justify-content:flex-start"><button class="btn ghost" id="resetAll">全員の開封記録をリセット</button></div>` : ''}
     ${mode === 'local' ? '<p class="hint">推しを変えると、ここから先の自引き判定が新しい推しになります。</p>' : ''}
-    <p class="hint">カードの写真は公式アーティスト写真です（各メンバー19ショット、シークレットは集合写真16ショット）。</p>`;
+    <p class="hint">カードの写真は公式アーティスト写真です（各メンバー${NORMALS[0].shots.length}ショット、シークレットは集合写真${SECRETS[0].shots.length}ショット）。</p>`;
   const q = s => el.querySelector(s);
   if (my && my.name) {
     if (q('#myname')) q('#myname').onchange = e => { const v = e.target.value.trim(); if (v) { my.name = v; saveMe(); renderTop(); } };
