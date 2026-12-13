@@ -12,6 +12,9 @@
 (function () {
   "use strict";
   window.PR_COSTUMES = {
+    "p26": { full: "ノンストップ！", short: "ノンストップ！" },
+    "p25": { full: "THE MUSIC DAY 2026", short: "MUSIC DAY" },
+    "p24": { full: "夜の音", short: "夜の音" },
     "p23": { full: "ベストアーティスト26", short: "ベスア26" },
     "p22": { full: "D.U.N.K. in the city", short: "D.U.N.K.特番" },
     "p21": { full: "VMAJ26", short: "VMAJ" },
