@@ -58,3 +58,5 @@ footer{max-width:720px;margin:0 auto;text-align:center;color:var(--muted);font-s
 .drag-ghost img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 30%!important;border-radius:50%!important;pointer-events:none!important}
 .is-dragging{opacity:.28}
 .map-photo,.tray-photo{will-change:transform;-webkit-tap-highlight-color:transparent}
+
+.custom-fields .custom-title{grid-column:1/-1}
