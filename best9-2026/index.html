@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>最強9マス 2026｜PLAY ROOM</title>
+  <link rel="icon" href="../icon-192.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="description" content="2026年のアー写とパフォーマンス衣装から選んで、ベストビジュを作れます">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PLAY ROOM">
+  <meta property="og:title" content="最強9マス 2026｜PLAY ROOM">
+  <meta property="og:description" content="2026年のアー写とパフォーマンス衣装から選んで、ベストビジュを作れます">
+  <meta property="og:url" content="https://playroom-lab.github.io/play-room/best9-2026/">
+  <meta property="og:image" content="https://playroom-lab.github.io/play-room/assets/ogp/best9-2026.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+  /* =====================================================================
+     最強9マス — PLAY ROOM 共通トンマナ版
+     ピンク #ffd5df / 黄緑 #dcefa5 / 薄紫 #ded7ff + インク #282536
+     編集画面のシート = 保存される画像(Canvasで同じ見た目を直描き)
+     ===================================================================== */
+  :root{
+    --bg:#f7f5ed;--ink:#282536;--muted:#625f6d;--line:#d5d1d9;--paper:#fff;
+    --pink:#ffd5df;--lime:#dcefa5;--violet:#ded7ff;--berry:#a43e61;
+    --sheet:#ffd5df;
+    --shadow:4px 5px 0 var(--ink);
+    --gothic:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+    --hand:"Klee One","Zen Kaku Gothic New",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--gothic);line-height:1.7;-webkit-text-size-adjust:100%;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;color:inherit}
+  .shell{width:min(760px,100% - 32px);margin:0 auto}
+  :focus-visible{outline:3px solid #8051bd;outline-offset:2px}
+
+  /* ナビ */
+  .nav{display:flex;align-items:center;gap:12px;padding:14px 0 6px}
+  .nav-brand{flex:none;font-size:.875rem;font-weight:700;letter-spacing:.045em}
+  .tool-nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin-left:auto;max-width:100%}
+  .tool-nav::-webkit-scrollbar{display:none}
+  .tool-nav a{flex:none;display:inline-flex;align-items:center;min-height:34px;padding:4px 12px;border:1.5px solid var(--line);border-radius:30px;background:var(--paper);font-size:.75rem;font-weight:700;color:var(--muted);white-space:nowrap}
+  .tool-nav a.active{border-color:var(--ink);color:var(--ink);background:#ffd5df;box-shadow:2px 3px 0 var(--ink)}
+  @media(max-width:600px){.nav{flex-wrap:wrap;gap:4px}.tool-nav{margin-left:0;width:100%}}
+
+  /* 見出し */
+  .intro{padding:14px 0 6px}
+  .room-label{display:inline-block;margin:0 0 10px;padding:3px 10px;background:var(--ink);color:var(--paper);font-size:.8125rem;font-weight:700;letter-spacing:.12em;transform:rotate(-3deg)}
+  .intro h1{font-weight:900;font-size:clamp(1.7rem,7vw,2.4rem);line-height:1.25;letter-spacing:.01em}
+  .intro h1 em{font-style:normal;background:linear-gradient(transparent 58%,#ffd5df 58%);padding:0 .1em}
+  .intro .lede{font-size:.875rem;color:var(--muted);margin-top:6px}
+
+  /* シート(編集画面=完成画像) */
+  .sheet-wrap{margin-top:14px}
+  .sheet{position:relative;background:var(--sheet);padding:4.2% 4.2% 0;border:1.5px solid var(--ink);border-radius:5px;box-shadow:var(--shadow);overflow:hidden}
+  .sheet::before{content:"";position:absolute;inset:9px;border:1.5px dashed rgba(40,37,54,.28);border-radius:3px;pointer-events:none}
+  .sheet::after{content:"PLAY ROOM · BEST 9";position:absolute;right:18px;top:13px;font-size:9px;font-weight:700;letter-spacing:.16em;color:rgba(40,37,54,.4)}
+  .sheet-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);column-gap:2.2%}
+  .cell{display:flex;flex-direction:column;min-width:0}
+  .cell .shot{position:relative;display:block;width:100%;padding:6px;border:1.5px solid var(--ink);background:var(--paper);cursor:pointer;margin-block:auto;box-shadow:3px 3px 0 var(--ink);border-radius:2px;transition:transform .12s,box-shadow .12s}
+  .cell .shot:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .cell .shot img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top}
+  .cell.group .shot img{aspect-ratio:16/9}
+  .cell .shot .no{position:absolute;left:0;top:0;padding:1px 7px 2px;background:var(--lime);border:1.5px solid var(--ink);border-radius:0 0 6px 0;font-weight:900;font-size:clamp(9px,2.4vw,12px);letter-spacing:.06em;line-height:1.3;pointer-events:none}
+  .cell .name{font-size:clamp(8.5px,2.3vw,11px);font-weight:900;letter-spacing:.16em;text-align:center;padding:9px 0 13px}
+  .sheet-caption{position:relative;z-index:1;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 2px 15px;border-top:1.5px dashed rgba(40,37,54,.28)}
+  .sheet-caption .title{font-weight:900;font-size:clamp(17px,4.6vw,24px);letter-spacing:.06em}
+  .sheet-caption .meta{font-size:clamp(9px,2.4vw,12px);font-weight:700;color:rgba(40,37,54,.6);letter-spacing:.1em;white-space:nowrap}
+  .sheet-hint{margin-top:12px;font-family:var(--hand);font-size:.8125rem;font-weight:600;color:var(--muted);text-align:center}
+
+  /* ドック */
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bg);border-top:1.5px solid var(--ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .dock-inner{width:min(760px,100%);margin:0 auto;display:flex;align-items:center;gap:12px}
+  .chip-btn{flex:none;min-height:48px;padding:8px 18px;font-size:.875rem;font-weight:700;background:var(--lime);border:1.5px solid var(--ink);border-radius:30px;box-shadow:2px 3px 0 var(--ink);cursor:pointer;white-space:nowrap}
+  .save-btn{flex:1;min-height:48px;background:var(--ink);color:#fff;border:1.5px solid var(--ink);border-radius:30px;box-shadow:2px 3px 0 var(--ink);font-size:1rem;font-weight:700;letter-spacing:.04em;cursor:pointer}
+  .chip-btn:active,.save-btn:active{transform:translate(2px,3px);box-shadow:0 0 0 var(--ink)}
+  .save-btn:disabled{opacity:.6;cursor:default}
+  .status{width:max-content;max-width:calc(100vw - 32px);position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));padding:8px 16px;background:var(--ink);color:#fff;border-radius:30px;font-size:.8125rem;font-weight:700;pointer-events:none;z-index:61;text-align:center}
+  .status:empty{display:none}
+
+  /* フッター */
+  .back-desk{display:flex;align-items:center;justify-content:center;gap:8px;margin:28px auto 12px;font-weight:700;font-size:.875rem;width:fit-content;padding:10px 6px}
+  .back-desk svg{width:30px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round}
+  .memo{margin:0 auto;padding:20px 0 28px;border-top:1px dashed var(--line);text-align:center;color:var(--muted);font-size:.8125rem}
+  .memo small{display:block;margin-top:4px;font-size:.75rem}
+
+  /* 候補モーダル */
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(40,37,54,.55);display:none;align-items:flex-end;justify-content:center}
+  .modal.active{display:flex}
+  .modal-inner{width:100%;max-width:760px;max-height:86vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg);border:1.5px solid var(--ink);border-radius:12px 12px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -4px 0 var(--ink)}
+  .modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px dashed var(--line)}
+  .modal-title{font-weight:900;font-size:1.05rem}
+  .close-button{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);font-size:1rem;font-weight:700;cursor:pointer}
+  .photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  @media(max-width:520px){.photo-grid{grid-template-columns:repeat(3,1fr)}}
+  .photo-option{position:relative;padding:3px;border:1.5px solid var(--line);border-radius:3px;background:var(--paper);cursor:pointer}
+  .photo-option img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top}
+  .photo-option.wide img{aspect-ratio:16/9}
+  .photo-option.is-selected{border-color:var(--ink);box-shadow:3px 4px 0 var(--berry)}
+  .photo-option.is-selected::after{content:"✓";position:absolute;right:4px;top:4px;width:22px;height:22px;display:grid;place-items:center;background:var(--lime);border:1.5px solid var(--ink);font-size:12px;font-weight:900;border-radius:50%}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+
+<div class="shell">
+  <header class="nav-wrap">
+    <div class="nav"><a class="nav-brand" href="../">PLAY ROOM</a>
+    <nav class="tool-nav" aria-label="PLAY ROOM 共通ナビ">
+      <a href="../">PLAY ROOMのトップ</a>
+      <a href="../best9/">アー写編９マス</a>
+      <a href="../best9-performance/">パフォ衣装編９マス</a>
+      <a href="../best9-2026/" class="active">2026年編９マス</a>
+      <a href="../visual6/">推しビジュ6選</a>
+      <a href="../diagnosis/">オタク沼診断</a>
+      <a href="https://rikomuze.github.io/mazzel-touch-campaign/">新曲キャンペーン</a>
+    </nav></div>
+  </header>
+
+  <section class="intro">
+    <p class="room-label">10 / 2026 NINE</p>
+    <h1>最強<em>9マス</em><br>2026年編</h1>
+    <p class="lede">2026年のアー写とパフォーマンス衣装から、コマをタップして好きな写真を選んでください。</p>
+  </section>
+
+  <main class="sheet-wrap" aria-label="9マスの編集">
+        <div class="sheet">
+      <div id="sheetGrid" class="sheet-grid"></div>
+      <div class="sheet-caption">
+        <span class="title">MY BEST 9</span>
+        <span class="meta">MAZZEL 2026 — <span id="sheetDate"></span></span>
+      </div>
+    </div>
+  </main>
+  <p class="sheet-hint">↑ コマをタップすると差し替えられるよ</p>
+
+  <a class="back-desk" href="../">
+    <svg viewBox="0 0 34 18" aria-hidden="true"><path d="M32 9 C22 9 14 9 4 9 M4 9 l7 -5 M4 9 l7 5"/></svg>
+    ホームに戻る
+  </a>
+
+  <footer class="memo">
+    MAZZELが好きで、推し活に「あったら便利かも」と思ったものを作っています。紹介やシェアは許可なくどうぞ。
+    <small>MAZZEL・BMSG公式とは関係のない非公式ファンメイドサイトです。</small>
+  </footer>
+</div>
+
+<div class="dock" role="region" aria-label="操作">
+  <div class="dock-inner">
+    <button id="randomBtn" class="chip-btn" type="button">ランダム</button>
+    <button id="saveBtn" class="save-btn" type="button">画像で保存・シェア</button>
+  </div>
+  </div>
+<div id="status" class="status" aria-live="polite"></div>
+
+<div id="picker" class="modal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+  <div class="modal-inner">
+    <div class="modal-header">
+      <div id="pickerTitle" class="modal-title">画像を選んでください</div>
+      <button class="close-button" type="button" aria-label="閉じる">✕</button>
+    </div>
+    <div id="options" class="photo-grid"></div>
+  </div>
+</div>
+
+<script src="../assets/fast-img.js"></script>
+<script src="../assets/share.js?v=20261129s"></script>
+<script src="../assets/costumes.js?v=20261213"></script>
+<script>
+var SHEET_W = 420, THUMB_W = 180; // 画面の写真サイズ(初回描画より前に決めておく)
+/* =====================================================================
+   ロジック — 機能は現行版と同一(9コマ×候補15枚/初期01/ランダム/保存)。
+   変更点: html2canvasを撤去しCanvas直描きに(iOSでのscale:5無音失敗を根絶)、
+   PCは確実にダウンロード、共有キャンセルをエラー扱いしない、
+   ピッカーにESC・背景タップ・選択中マーク・遅延読み込みを追加。
+   ===================================================================== */
+(function () {
+"use strict";
+
+/* ---------- データ：2026年のアー写（rikomuze/mazzel-best-visual）とパフォ衣装（rikomuze/mazzel-best-visual-performance）を読む ---------- */
+var cells = [
+  { member: "kairyu", name: "KAIRYU" },
+  { member: "naoya",  name: "NAOYA" },
+  { member: "ran",    name: "RAN" },
+  { member: "seito",  name: "SEITO" },
+  { member: "group",  name: "MAZZEL" },
+  { member: "ryuki",  name: "RYUKI" },
+  { member: "takuto", name: "TAKUTO" },
+  { member: "hayato", name: "HAYATO" },
+  { member: "eiki",   name: "EIKI" }
+];
+var imageCounts = {
+  // 新しいアー写は各フォルダの15.pngに上書きすると、候補一覧の一番左上に表示されます。
+  kairyu: 15, naoya: 15, ran: 15, seito: 15, group: 15,
+  ryuki: 15, takuto: 15, hayato: 15, eiki: 15
+};
+
+/* ---------- 状態 ---------- */
+/* 選べる写真（2026年のもの）。キーの頭の文字で写真の場所が決まる。
+   a〜 / n〜 … アー写（mazzel-best-visual）。n3 Touch・n2 PHOTO BOOK・n1 BMSG FES’26・a15 So Strawberry・a01 Get Up And Dance・a02 BANQUET BANG
+   p〜      … パフォ衣装（mazzel-best-visual-performance）。新しい順に p26 〜 p13、p11 〜 p06（12 は使わない）
+   集合は、パフォ衣装の集合写真のうち2026年の衣装（group/22 〜 10）。投稿文の衣装名は ../assets/costumes.js の同じキーを使う */
+var MEMBER_PHOTOS = ["n3", "n2", "n1", "a15", "a01", "a02",
+  "p26", "p25", "p24", "p23", "p22", "p20", "p21", "p19", "p13", "p14", "p15", "p16", "p17", "p18",
+  "p11", "p10", "p09", "p08", "p07", "p06"];
+var GROUP_PHOTOS = [22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10];
+var selection = cells.map(function(cell){ return choicesFor(cell.member)[0]; }); // 初期表示は先頭の写真
+var currentCellIndex = null;
+var lastFocused = null;
+
+/* ---------- 要素 ---------- */
+var sheetGrid = document.getElementById("sheetGrid");
+var picker = document.getElementById("picker");
+var pickerTitle = document.getElementById("pickerTitle");
+var options = document.getElementById("options");
+var closeButton = picker.querySelector(".close-button");
+var randomBtn = document.getElementById("randomBtn");
+var saveBtn = document.getElementById("saveBtn");
+var statusEl = document.getElementById("status");
+
+init();
+
+function init() {
+  document.getElementById("sheetDate").textContent = formatDate(new Date());
+  renderSheet();
+  randomBtn.addEventListener("click", randomize);
+  saveBtn.addEventListener("click", saveImage);
+  closeButton.addEventListener("click", closePicker);
+  picker.addEventListener("click", function (e) {
+    if (e.target === picker) closePicker();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && picker.classList.contains("active")) closePicker();
+  });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: .05 });
+    document.querySelectorAll(".settle").forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".settle").forEach(function (el) { el.classList.add("in"); });
+  }
+}
+
+function fileName(num) { return String(num).padStart(2, "0") + ".png"; }
+function isNewChoice(choice) { return typeof choice === "string" && choice.indexOf("new") === 0; }
+function srcForChoice(member, choice) {
+  var ART = "https://raw.githubusercontent.com/rikomuze/mazzel-best-visual/main/images/";
+  var PERF = "https://raw.githubusercontent.com/rikomuze/mazzel-best-visual-performance/main/images/";
+  if (member === "group") return PERF + "group/" + fileName(choice);
+  var k = String(choice), n = k.slice(1);
+  if (k[0] === "n") return ART + "new-20260918/" + member + "-" + n + ".png";
+  if (k[0] === "a") return ART + member + "/" + n + ".png";
+  return PERF + member + "/" + n + ".png";
+}
+function objectPositionFor(choice) {
+  if (choice === "new1") return "center top";
+  if (choice === "new2") return "center center";
+  if (choice === "new3") return "center bottom";
+  return "center top";
+}
+function choicesFor(member) {
+  return (member === "group" ? GROUP_PHOTOS : MEMBER_PHOTOS).slice();
+}
+/* 軽量化: サイト内の WebP 版(../assets/fast-img.js)で読む。失敗したら元画像に自動で戻る */
+function fastSrc(url, w) { return window.PRfast ? PRfast(url, w) : url; }
+function origOf(src) { return window.PRorig ? PRorig(src) : src; }
+function setImg(img, url, w, eager) {
+  img.decoding = "async";
+  img.loading = eager ? "eager" : "lazy";
+  img.fetchPriority = eager ? "auto" : "low";
+  img.onerror = function () {
+    var o = origOf(img.src);
+    if (o !== img.src) { img.onerror = null; img.src = o; }
+  };
+  img.src = fastSrc(url, w);
+}
+function srcFor(index) { return srcForChoice(cells[index].member, selection[index]); }
+function formatDate(d) {
+  return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+}
+
+/* ---------- シート描画(コマ全面がタップ範囲) ---------- */
+function renderSheet() {
+  sheetGrid.innerHTML = "";
+  cells.forEach(function (cell, index) {
+    var wrap = document.createElement("div");
+    wrap.className = "cell" + (cell.member === "group" ? " group" : "");
+
+    var shot = document.createElement("button");
+    shot.type = "button";
+    shot.className = "shot";
+    shot.setAttribute("aria-label", (index + 1) + "コマ目 " + cell.name + " の写真を変える");
+
+    var img = document.createElement("img");
+    setImg(img, srcFor(index), SHEET_W, true);
+    img.style.objectPosition = objectPositionFor(selection[index]);
+    img.alt = cell.name;
+
+    var no = document.createElement("span");
+    no.className = "no";
+    no.textContent = String(index + 1).padStart(2, "0");
+
+    shot.appendChild(img);
+    shot.appendChild(no);
+    shot.addEventListener("click", function(){ openPicker(index); });
+
+    var name = document.createElement("div");
+    name.className = "name";
+    name.textContent = cell.name;
+
+    wrap.appendChild(shot);
+    wrap.appendChild(name);
+    sheetGrid.appendChild(wrap);
+  });
+}
+
+function updateCellImage(index) {
+  var img = sheetGrid.children[index] && sheetGrid.children[index].querySelector("img");
+  if (img) {
+    setImg(img, srcFor(index), SHEET_W);
+    img.style.objectPosition = objectPositionFor(selection[index]);
+  }
+  if (prep) prep.invalidate();   // 選び直したら、シェア用の画像を裏で作り直す
+}
+
+/* ---------- ピッカー ---------- */
+function openPicker(index) {
+  currentCellIndex = index;
+  lastFocused = document.activeElement;
+  pickerTitle.textContent = cells[index].name + " の画像を選ぶ";
+  options.innerHTML = "";
+
+  var member = cells[index].member;
+  // 新規3枚は「01 → 02 → 03」、その後に従来の15 → 01〜14。
+  var order = choicesFor(member);
+  order.forEach(function (num) {
+    (function (num) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "photo-option" + (member === "group" ? " wide" : "");
+      var img = document.createElement("img");
+      setImg(img, srcForChoice(member, num), THUMB_W, false);
+      img.style.objectPosition = objectPositionFor(num);
+      img.alt = cells[index].name + " " + num;
+      img.loading = "lazy";
+      var _fb = img.onerror; img.onerror = function(){ var o = origOf(img.src); if (o !== img.src) { img.src = o; } else { button.style.display = "none"; } };
+      if (num === selection[index]) button.classList.add("is-selected");
+      button.appendChild(img);
+      button.addEventListener("click", function () {
+        selection[currentCellIndex] = num;
+        updateCellImage(currentCellIndex);
+        closePicker();
+      });
+      options.appendChild(button);
+    })(num);
+  });
+  picker.classList.add("active");
+  closeButton.focus();
+}
+function closePicker() {
+  picker.classList.remove("active");
+  options.innerHTML = "";
+  if (lastFocused && lastFocused.focus) lastFocused.focus();
+}
+
+/* ---------- ランダム ---------- */
+function randomize() {
+  cells.forEach(function (cell, index) {
+    var choices = choicesFor(cell.member);
+    selection[index] = choices[Math.floor(Math.random() * choices.length)];
+    updateCellImage(index);
+  });
+  setStatus("ランダムに並べました。", true);
+}
+
+/* ---------- Canvas 直描き(プレビューと同じベタ焼きを描く) ---------- */
+function loadOne(src) {
+  return new Promise(function (resolve) {
+    var image = new Image();
+    if (/^https?:/.test(src)) image.crossOrigin = "anonymous";
+    image.onload = function(){ resolve(image); };
+    image.onerror = function(){ resolve(null); };
+    image.src = src;
+  });
+}
+function loadCanvasImage(src) {
+  return loadOne(fastSrc(src, SHEET_W)).then(function (im) {
+    return im || (fastSrc(src, SHEET_W) !== src ? loadOne(src) : null);
+  });
+}
+function canvasToBlob(canvas) {
+  return new Promise(function (resolve, reject) {
+    canvas.toBlob(function (blob) {
+      if (blob) resolve(blob); else reject(new Error("Blob creation failed"));
+    }, "image/png");
+  });
+}
+function drawCoverTop(ctx, img, x, y, w, h, choice) {
+  if (!img) {
+    ctx.fillStyle = "#cbc1b4";
+    ctx.fillRect(x, y, w, h);
+    return;
+  }
+
+  var sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+  if (isNewChoice(choice)) {
+    sh = img.naturalHeight / 3;
+    var part = Number(choice.replace("new", "")) || 1;
+    sy = (part - 1) * sh;
+  }
+
+  var s = Math.max(w / sw, h / sh);
+  var dw = sw * s, dh = sh * s;
+  var dx = x + (w - dw) / 2;
+  var dy = y;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+  ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+  ctx.restore();
+}
+
+var GOTHIC = "'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif";
+var UI_FONT = "system-ui, -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', sans-serif";
+var HAND_FONT = "'Klee One','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif";
+
+async function createSheetCanvas() {
+  // レイアウト定数(1200幅・面積はiOS上限の約1/8で安全)
+  var W = 1200, P = 40, G = 14, LABEL = 34, FOOTER = 76;
+  var cw = (W - P * 2 - G * 2) / 3;          // コマ幅 364
+  var ch = cw * 4 / 3;                        // 縦コマ高 485.3
+  var gh = cw * 9 / 16;                       // 横長コマ高 204.75
+  var rowPitch = ch + LABEL + G;
+  var H = Math.round(P + rowPitch * 3 - G + FOOTER + P);
+
+  var canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  var ctx = canvas.getContext("2d");
+
+  try { await Promise.all([document.fonts.load("900 40px 'Zen Kaku Gothic New'","MY BEST 9 PLAY ROOM"),document.fonts.load("700 20px 'Zen Kaku Gothic New'","MAZZEL BEST VISUAL")]); } catch (e) {}
+
+  // シート背景(ページと同じ色)
+  ctx.fillStyle = "#ffd5df";
+  ctx.fillRect(0, 0, W, H);
+
+  // 外枠(インク)と点線の内枠
+  ctx.save();
+  ctx.strokeStyle = "#282536";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(2.5, 2.5, W - 5, H - 5);
+  ctx.setLineDash([9, 8]);
+  ctx.strokeStyle = "rgba(40,37,54,.28)";
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(16, 16, W - 32, H - 32);
+  ctx.restore();
+
+  // 小さな印字
+  ctx.save();
+  ctx.fillStyle = "rgba(40,37,54,.4)";
+  ctx.font = "700 16px " + GOTHIC;
+  ctx.textAlign = "right";
+  ctx.textBaseline = "top";
+  ctx.fillText("P L A Y  R O O M  ·  B E S T  9", W - 34, 26);
+  ctx.restore();
+
+  var images = await Promise.all(cells.map(function (c, i) { return loadCanvasImage(srcFor(i)); }));
+
+  cells.forEach(function (cell, index) {
+    var col = index % 3, row = Math.floor(index / 3);
+    var x = P + col * (cw + G);
+    var zoneY = P + row * rowPitch;
+    var isGroup = cell.member === "group";
+    var h = isGroup ? gh : ch;
+    var y = isGroup ? zoneY + (ch - gh) / 2 : zoneY;  // 横長は行内センター(プレビューと同じ)
+
+    // 白フチの写真(インクの縁 + ずらし影)
+    ctx.save();
+    ctx.fillStyle = "#282536";
+    ctx.fillRect(x + 5, y + 5, cw, h);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(x, y, cw, h);
+    ctx.restore();
+
+    var pad = 8;
+    drawCoverTop(ctx, images[index], x + pad, y + pad, cw - pad * 2, h - pad * 2, selection[index]);
+
+    ctx.save();
+    ctx.strokeStyle = "#282536";
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(x, y, cw, h);
+    ctx.restore();
+
+    // コマ番号(黄緑のタブ)
+    ctx.save();
+    var label = String(index + 1).padStart(2, "0");
+    ctx.font = "900 22px " + GOTHIC;
+    var tw = ctx.measureText(label).width + 22, th = 32;
+    ctx.fillStyle = "#dcefa5";
+    ctx.strokeStyle = "#282536";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(x, y); ctx.lineTo(x + tw, y); ctx.lineTo(x + tw, y + th - 9);
+    ctx.quadraticCurveTo(x + tw, y + th, x + tw - 9, y + th);
+    ctx.lineTo(x, y + th); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#282536";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "center";
+    ctx.fillText(label, x + tw / 2, y + th / 2 + 1);
+    ctx.restore();
+
+    // 名前(コマ下)
+    ctx.save();
+    ctx.font = "900 19px " + GOTHIC;
+    ctx.fillStyle = "#282536";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    var name = cell.name.split("").join("\u2009");
+    ctx.fillText(name, x + cw / 2, zoneY + ch + 9);
+    ctx.restore();
+  });
+
+  // 下端キャプション(プレビューと同じ)
+  var footTop = P + rowPitch * 3 - G + 14;
+  ctx.save();
+  ctx.setLineDash([9, 8]);
+  ctx.strokeStyle = "rgba(40,37,54,.28)";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(P - 4, footTop - 8); ctx.lineTo(W - P + 4, footTop - 8); ctx.stroke();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(P + 6, footTop + 22);
+  ctx.rotate(-1.2 * Math.PI / 180);
+  ctx.font = "900 40px " + GOTHIC;
+  ctx.fillStyle = "#282536";
+  ctx.textBaseline = "middle";
+  ctx.fillText("MY BEST 9", 0, 0);
+  ctx.restore();
+
+  ctx.save();
+  ctx.font = "700 19px " + GOTHIC;
+  ctx.fillStyle = "rgba(40,37,54,.6)";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  ctx.fillText("MAZZEL 2026 — " + formatDate(new Date()), W - P - 4, footTop + 24);
+  ctx.restore();
+
+  return canvas;
+}
+
+/* ---------- 保存・シェア(共通の画像シート ../assets/share.js) ---------- */
+/* 画像は裏で先に作っておく（押したらすぐシェアできるように） */
+var prep = window.PRshare && PRshare.prepare ? PRshare.prepare(function () { return createSheetCanvas().then(canvasToBlob); }) : null;
+if (prep) prep.invalidate(1500);
+function saveImage() {
+  PRshare.open({
+    make: function () { return prep ? prep.get() : createSheetCanvas().then(canvasToBlob); },
+    name: "mazzel-best9-2026.png",
+    title: "最強9マス 2026",
+    text: shareText(),
+    url: SHARE_URL
+  });
+}
+
+/* 投稿文。8人それぞれ選んだ衣装の名前を並べる（../assets/costumes.js の名簿）。
+   同じ衣装を選んだ人は「KAIRYU・RAN 衣装名」と1行にまとめる。
+   正式な名前で280を超えたら短い名前、それでも超えたら衣装名なしのいつもの文 */
+var SHARE_URL = "https://playroom-lab.github.io/play-room/best9-2026/";
+function shareText() {
+  var tags = "#最強9マス #PLAYROOM";
+  var plain = "MAZZELの最強9マス（2026年編）を作ったよ " + tags;
+  if (!window.PRcostume || !window.PRtweetFits) return plain;
+  var picks = [];
+  cells.forEach(function (cell, i) {
+    if (cell.member === "group" || typeof selection[i] !== "string") return;
+    picks.push({ name: cell.name, key: selection[i] });
+  });
+  if (!picks.some(function (p) { return PRcostume(p.key, "full"); })) return plain;
+  var kinds = ["full", "short"];
+  for (var k = 0; k < kinds.length; k++) {
+    var groups = [], byName = {};
+    picks.forEach(function (p) {
+      var c = PRcostume(p.key, kinds[k]); if (!c) return;
+      if (!byName[c]) { byName[c] = { c: c, who: [] }; groups.push(byName[c]); }
+      byName[c].who.push(p.name);
+    });
+    var lines = groups.map(function (g) { return (g.who.length === picks.length && picks.length > 1 ? "全員" : g.who.join("・")) + " " + g.c; });
+    var t = ["【最強9マス 2026年編】"].concat(lines, [tags]).join("\n");
+    if (PRtweetFits(t, SHARE_URL)) return t;
+  }
+  return plain;
+}
+
+function setStatus(message, ok) {
+  statusEl.textContent = message || "";
+  statusEl.classList.toggle("ok", !!ok);
+  if (!message) return;
+  window.clearTimeout(setStatus.timer);
+  setStatus.timer = window.setTimeout(function(){ statusEl.textContent = ""; }, 3500);
+}
+
+})();
+</script>
+</body>
+</html>
