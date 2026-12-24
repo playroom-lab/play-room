@@ -71,13 +71,14 @@ function sheet(l, o = {}) {
   w.append(l.length ? u : E("div", "empty", "まだ曲がありません。「曲を入れる」を押して、曲を選んでください。")); return w;
 }
 /* 前のアリーナツアーとくらべる */
-function compare(l) { const s = new Set(songs(l)), a = new Set(songs(past("arena"))); let same = 0; s.forEach(x => a.has(x) && same++); return { same, neu: s.size - same }; }
+const same = x => D.SAME[x] || x;
+function compare(l) { const s = new Set(songs(l).map(same)), a = new Set(songs(past("arena")).map(same)); let n = 0; s.forEach(x => a.has(x) && n++); return { same: n, neu: s.size - n }; }
 /* 答え合わせ */
 function judge() {
-  const p = songs(cur.list), a = songs(cur.ans); if (cur.kind === "three") { const [f, l, w] = cur.three, r = [f && f === a[0], l && l === a.at(-1), w && a.includes(w)]; return { r, n: r.filter(Boolean).length, t: cur.three.filter(Boolean).length }; }
-  const left = {}; a.forEach(x => left[x] = (left[x] || 0) + 1); let n = 0, just = 0; const m = p.map((x, i) => { if (!left[x]) return 0; left[x]--; n++; if (a[i] === x) { just++; return 2; } return 1; }); return { m, n, just, t: p.length, first: p[0] === a[0], last: p.at(-1) === a.at(-1), miss: a.filter(x => left[x]-- > 0) };
+  const a0 = songs(cur.ans), p = songs(cur.list).map(same), a = a0.map(same); if (cur.kind === "three") { const [f, l, w] = cur.three.map(x => x && same(x)), r = [f && f === a[0], l && l === a.at(-1), w && a.includes(w)]; return { r, n: r.filter(Boolean).length, t: cur.three.filter(Boolean).length }; }
+  const left = {}; a.forEach(x => left[x] = (left[x] || 0) + 1); let n = 0, just = 0; const m = p.map((x, i) => { if (!left[x]) return 0; left[x]--; n++; if (a[i] === x) { just++; return 2; } return 1; }); return { m, n, just, t: p.length, first: p[0] === a[0], last: p.at(-1) === a.at(-1), miss: a0.filter(x => left[same(x)]-- > 0) };
 }
-function rnd() { const all = Object.keys(SONG).filter(x => !["firstlove", "ice", "new2"].includes(x)).sort(() => Math.random() - .5), must = ["new1", "touch", "sost", "onlyyou"], l = [...must, ...all.filter(x => !must.includes(x)).slice(0, 18)].sort(() => Math.random() - .5); l.splice(19, 0, "EN"); l.splice(13, 0, "MC"); l.splice(6, 0, "MC"); return l; }
+function rnd() { const hero = Math.random() < .5 ? "herosuit" : "herosuit8", all = Object.keys(SONG).filter(x => !["firstlove", "ice", "new2", hero].includes(x)).sort(() => Math.random() - .5), must = ["new1", "touch", "sost", "onlyyou"], l = [...must, ...all.filter(x => !must.includes(x)).slice(0, 18)].sort(() => Math.random() - .5); l.splice(19, 0, "EN"); l.splice(13, 0, "MC"); l.splice(6, 0, "MC"); return l; }
 
 /* ---------- 画面 ---------- */
 const V = {
