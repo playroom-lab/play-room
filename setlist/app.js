@@ -5,7 +5,7 @@ const D = window.SETLIST, KEY = "playroom-setlist-v1", $ = i => document.getElem
 D.SONGS.forEach(([al, l]) => l.forEach(([id, t, m]) => SONG[id] = { t, m, al }));
 const E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const B = (c, x, f) => { const b = E("button", c, x); b.type = "button"; b.onclick = f; return b; };
-const P = t => E("p", null, t), toast = t => { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").hidden = true, 2500); };
+const P = t => E("p", null, t), toast = (t, undo) => { $("toast").textContent = t; if (undo) $("toast").append(B("", "元に戻す", () => { $("toast").hidden = true; undo(); })); $("toast").hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").hidden = true, undo ? 6000 : 2500); };
 /* 予想 { id, kind:"full"|"three", live, list:[曲id | "MC" | "EN" | "+自由に書いた曲名"], three:[], ans:[], t } */
 let DB = { p: [] }; try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.p)) DB = s; } catch (e) {}
 const save = () => { cur.t = Date.now(); if (!DB.p.includes(cur)) DB.p.unshift(cur); try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { toast("この端末に保存できませんでした"); } };
@@ -52,8 +52,10 @@ function rowMenu(i) {
   if (i > 0) b.append(B("sub", "1つ上へ", () => mv(-1))); if (i < l.length - 1) b.append(B("sub", "1つ下へ", () => mv(1)));
   b.append(B("sub", "この下に曲を入れる", () => { d.onclose = null; d.close(); pickMany(null, i + 1); }));
   if (isSong(x)) b.append(B("sub", "同じ曲をもう1回入れる", () => { l.splice(i + 1, 0, x); fresh = [i + 1]; save(); d.close(); toast("すぐ下に入れました"); }));
-  b.append(B("sub", "消す", () => { l.splice(i, 1); save(); d.close(); }), B("main", "閉じる", () => d.close())); d.replaceChildren(h, b); d.onclose = stay; d.showModal();
+  b.append(B("sub", "セトリから外す", () => { d.onclose = null; d.close(); remove(i); }), B("main", "閉じる", () => d.close())); d.replaceChildren(h, b); d.onclose = stay; d.showModal();
 }
+/* セトリから外す。すぐあとなら元の場所に戻せる */
+function remove(i) { const l = L(), [x] = l.splice(i, 1); seen = scrollY; save(); stay(); toast(`「${title(x)}」を外しました`, () => { seen = scrollY; l.splice(i, 0, x); fresh = [i]; save(); stay(); }); }
 /* 右の持ち手で並べかえる */
 function drag(e, li, ul, i) {
   e.preventDefault(); const rows = [...ul.children], hs = rows.map(r => r.offsetHeight), y0 = e.pageY, tops = rows.map(r => r.offsetTop); let to = i, py = e.clientY, raf; li.classList.add("drag"); e.target.setPointerCapture(e.pointerId);
@@ -65,7 +67,7 @@ function drag(e, li, ul, i) {
 function sheet(l, o = {}) {
   const w = E("div", "sheet"), u = E("ul", "list"); let n = 0; w.style.setProperty("--tape", o.tape || "var(--lime)");
   l.forEach((x, i) => { const s = isSong(x), r = E("li", "row" + (x === "MC" ? " mk" : x === "EN" ? " en" : "")), t = o.fix ? E("div", "t") : B("t", null, () => rowMenu(i)); if (s) n++; r.append(E("span", "n", s ? n : "")); t.append(title(x)); if (s && SONG[x] && SONG[x].m) t.append(E("small", null, SONG[x].m)); if (o.fix) t.style.alignContent = "center"; r.append(t);
-    if (o.mark) { const k = o.mark(x, n); if (k) { r.classList.add(...k.c); r.append(E("span", "tag" + (k.no ? " no" : ""), k.t)); } } else if (!o.fix) { const h = E("button", "h"); h.type = "button"; h.setAttribute("aria-label", title(x) + "を動かす"); h.onpointerdown = e => drag(e, r, u, i); h.onkeydown = e => { const k = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0; if (!k || i + k < 0 || i + k >= l.length) return; e.preventDefault(); const [q] = l.splice(i, 1); l.splice(i + k, 0, q); save(); render(); document.querySelectorAll(".row .h")[i + k].focus(); }; r.append(h); } if (!o.fix && fresh.includes(i)) r.classList.add("new"); u.append(r); });
+    if (o.mark) { const k = o.mark(x, n); if (k) { r.classList.add(...k.c); r.append(E("span", "tag" + (k.no ? " no" : ""), k.t)); } } else if (!o.fix) { const h = E("button", "h"); h.type = "button"; h.setAttribute("aria-label", title(x) + "を動かす"); h.onpointerdown = e => drag(e, r, u, i); h.onkeydown = e => { const k = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0; if (!k || i + k < 0 || i + k >= l.length) return; e.preventDefault(); const [q] = l.splice(i, 1); l.splice(i + k, 0, q); save(); render(); document.querySelectorAll(".row .h")[i + k].focus(); }; const z = B("z", null, () => remove(i)); z.setAttribute("aria-label", title(x) + "をセトリから外す"); r.append(z, h); } if (!o.fix && fresh.includes(i)) r.classList.add("new"); u.append(r); });
   w.append(l.length ? u : E("div", "empty", "まだ曲がありません。「曲を入れる」を押して、曲を選んでください。")); return w;
 }
 /* 前のアリーナツアーとくらべる */
@@ -89,7 +91,7 @@ const V = {
   edit() {
     edit = "list"; const l = cur.list, c = E("div", "chips"), n = songs(l).length; $("cnt").textContent = n + "曲"; c.append(B("", "＋ MC", () => { l.push("MC"); save(); render(); toast("一番下に入れました"); })); if (!l.includes("EN")) c.append(B("", "＋ アンコール", () => { l.push("EN"); save(); render(); toast("一番下に入れました"); }));
     const b = E("div", "bar"), f = B("main", "画像にする", () => go("done")); f.disabled = !n; b.append(B("sub", "曲を入れる", pickMany), f);
-    return [H("セトリを並べる", 1), P("右の3本線を押したまま動かすと、並べかえられます。曲名を押すと、消したり、もう1回入れたりできます。"), sheet(l), c, B("txt", "この予想を消す", () => del()), b];
+    return [H("セトリを並べる", 1), P("右の3本線を押したまま動かすと、並べかえられます。×を押すと、セトリから外れます。曲名を押すと、その下に曲を入れられます。"), sheet(l), c, B("txt", "この予想を消す", () => del()), b];
   },
   three() {
     const g = E("div", "pick3"); Q3.forEach(([t, d, c], i) => { const v = cur.three[i], b = B("box" + (v ? " on" : ""), null, () => picker({ title: t + "を選ぶ", list: () => [cur.three[i]].filter(Boolean), tap: x => { cur.three[i] = x; save(); } })); b.style.setProperty("--c", c); b.append(E("i", null, t), E("b", null, v ? title(v) : "曲を選ぶ"), E("span", null, v && SONG[v] && SONG[v].m ? SONG[v].m : d)); g.append(b); });
