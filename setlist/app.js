@@ -115,11 +115,11 @@ const V = {
 const URL_ = "https://playroom-lab.github.io/play-room/setlist/";
 async function clip(t) { try { await navigator.clipboard.writeText(t); toast("コピーしました"); } catch (e) { toast("コピーできませんでした"); } }
 /* 答え合わせの文 */
-function score(j) { return `MAZZELのセトリ予想、${j.t}曲中${j.n}曲当たりました！\n曲順もぴったり：${j.just}曲\n1曲目：${j.first ? "当たり" : "はずれ"}\n\n${URL_}\n#MAZZELセトリ予想`; }
+function score(j) { return `MAZZELのセトリ予想、${j.t}曲中${j.n}曲当たりました！\n曲順もぴったり：${j.just}曲\n1曲目：${j.first ? "当たり" : "はずれ"}\n\n${URL_}`; }
 /* Xの投稿画面を、文を入れた状態で開く */
 function toX(t) { const u = "https://x.com/intent/post?text=" + encodeURIComponent(t); window.open(u, "_blank", "noopener"); }
-/* 投稿の文。最後にリンクとタグが入る */
-function words() { const l = liveName(cur.live), s = songs(cur.list), t = cur.kind === "three" ? Q3.map(([q], i) => cur.three[i] && `${q}：${title(cur.three[i])}`).filter(Boolean).join("\n") : `全${s.length}曲\n1曲目：${title(s[0])}\n最後の曲：${title(s.at(-1))}`; return `MAZZELのセトリを予想しました！\n${l ? l + "\n" : ""}\n${t}\n\n${URL_}\n#MAZZELセトリ予想`; }
+/* 投稿の文。最後にリンクが入る */
+function words() { const l = liveName(cur.live), s = songs(cur.list), t = cur.kind === "three" ? Q3.map(([q], i) => cur.three[i] && `${q}：${title(cur.three[i])}`).filter(Boolean).join("\n") : `全${s.length}曲\n1曲目：${title(s[0])}\n最後の曲：${title(s.at(-1))}`; return `MAZZELのセトリを予想しました！\n${l ? l + "\n" : ""}\n${t}\n\n${URL_}`; }
 function del() { const d = $("dlg"), h = E("div", "dh"), b = E("div", "db"); h.append(E("b", null, "この予想を消しますか")); b.append(P("消すと、元に戻せません。"), B("main", "消す", () => { DB.p = DB.p.filter(x => x !== cur); try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} d.onclose = null; d.close(); go("home", -1); toast("消しました"); }), B("sub", "消さない", () => d.close())); d.replaceChildren(h, b); d.onclose = null; d.showModal(); }
 
 /* ---------- 画像（1080×1350） ---------- */
