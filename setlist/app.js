@@ -19,24 +19,40 @@ const day = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDat
 
 /* ---------- 曲を選ぶ画面 ---------- */
 function picker(o) { // o: { title, list, multi, done }
-  const d = $("dlg"), body = E("div", "db"), n = E("span"), head = E("div", "dh"), foot = E("div", "df");
+  const d = $("dlg"), body = E("div", "db"), n = E("span"), pos = E("small"), head = E("div", "dh"), foot = E("div", "df");
   const draw = () => {
-    const y = body.scrollTop; body.replaceChildren(); n.textContent = o.multi ? songs(o.list()).length + "曲" : "";
+    const y = body.scrollTop; body.replaceChildren(); n.textContent = o.multi ? songs(o.list()).length + "曲" : ""; if (o.where) pos.textContent = o.where();
     const add = E("div", "add"), i = E("input"); i.placeholder = "カバー曲、コラボ曲など"; i.maxLength = 40; i.setAttribute("aria-label", "一覧にない曲の名前");
     const put = () => { const v = i.value.trim(); if (!v) return; o.tap("+" + v); if (o.multi) { draw(); toast(`「${v}」を入れました`); } else d.close(); };
     i.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) put(); };
     D.SONGS.forEach(([al, l]) => { body.append(E("h3", null, al)); const g = E("div", "songs"); l.forEach(([id, t]) => { const at = songs(o.list()).indexOf(id), b = B("", t, () => { o.tap(id); if (o.multi) draw(); else d.close(); }); b.setAttribute("aria-pressed", at >= 0); if (o.multi && at >= 0) b.append(E("small", null, at + 1)); g.append(b); }); body.append(g); });
+    if (o.multi) { body.append(E("h3", null, "区切り")); const g = E("div", "songs"); g.append(B("", "MC", () => { o.tap("MC"); draw(); toast("MCを入れました"); })); if (!o.list().includes("EN")) g.append(B("", "アンコール", () => { o.tap("EN"); draw(); toast("アンコールを入れました"); })); body.append(g); }
     add.append(i, B("", "入れる", put)); body.append(E("h3", null, "一覧にない曲"), add); body.scrollTop = y;
   };
-  head.append(E("b", null, o.title), n); d.replaceChildren(head, body, foot); foot.append(B(o.multi ? "main" : "sub", o.multi ? "選び終わる" : "閉じる", () => d.close())); draw(); d.onclose = render; d.showModal(); body.scrollTop = 0;
+  const hd = E("div"); hd.append(E("b", null, o.title), pos); head.append(hd, n); d.replaceChildren(head, body, foot); foot.append(B(o.multi ? "main" : "sub", o.multi ? "選び終わる" : "閉じる", () => d.close())); draw(); if (!o.multi) seen = scrollY; d.onclose = stay; d.showModal(); body.scrollTop = 0;
 }
 const L = () => cur[edit];
-function pickMany() { picker({ title: "曲をタップして入れる", list: L, multi: true, tap: id => { const l = L(), i = l.indexOf(id); i >= 0 ? cur[edit] = l.filter(x => x !== id) : l.push(id); save(); } }); }
+/* 曲を入れる位置。リストの終わりが見えていれば一番下、見えていなければ画面の真ん中あたりの曲の次 */
+let at = 0, fresh = [], seen = 0;
+function spot() {
+  const rows = [...document.querySelectorAll(".list .row")], bar = document.querySelector(".bar"), bottom = bar ? bar.getBoundingClientRect().top : innerHeight; if (!rows.length || rows.at(-1).getBoundingClientRect().bottom <= bottom + 4) return L().length;
+  const mid = bottom / 2; let i = rows.findIndex(r => r.getBoundingClientRect().bottom >= mid); if (rows[0].getBoundingClientRect().top > mid) i = 0; return i + 1;
+}
+function insert(x) { L().splice(at, 0, x); fresh.push(at); at++; }
+function pickMany(e, i) {
+  if (i == null) seen = scrollY;
+  at = i ?? spot(); fresh = [];
+  picker({ title: "曲をタップして入れる", list: L, multi: true, where: () => at >= L().length ? "一番下に入ります" : `「${title(L()[at - 1])}」の次に入ります`, tap: id => {
+    const l = L(), k = isSong(id) ? l.indexOf(id) : -1; if (k < 0) insert(id); else for (let j = l.length - 1; j >= 0; j--) if (l[j] === id) { l.splice(j, 1); if (j < at) at--; fresh = fresh.filter(f => f !== j).map(f => f > j ? f - 1 : f); } save();
+  } });
+}
 function rowMenu(i) {
+  seen = scrollY;
   const d = $("dlg"), l = L(), x = l[i], h = E("div", "dh"), b = E("div", "db"), mv = k => { const [s] = l.splice(i, 1); l.splice(i + k, 0, s); save(); d.close(); }; h.append(E("b", null, title(x))); b.style.paddingTop = "16px";
   if (i > 0) b.append(B("sub", "1つ上へ", () => mv(-1))); if (i < l.length - 1) b.append(B("sub", "1つ下へ", () => mv(1)));
-  if (x !== "EN") b.append(B("sub", x === "MC" ? "MCをもう1つ入れる" : "同じ曲をもう1回入れる", () => { l.push(x); save(); d.close(); toast("一番下に入れました"); }));
-  b.append(B("sub", "消す", () => { l.splice(i, 1); save(); d.close(); }), B("main", "閉じる", () => d.close())); d.replaceChildren(h, b); d.onclose = render; d.showModal();
+  b.append(B("sub", "この下に曲を入れる", () => { d.onclose = null; d.close(); pickMany(null, i + 1); }));
+  if (isSong(x)) b.append(B("sub", "同じ曲をもう1回入れる", () => { l.splice(i + 1, 0, x); fresh = [i + 1]; save(); d.close(); toast("すぐ下に入れました"); }));
+  b.append(B("sub", "消す", () => { l.splice(i, 1); save(); d.close(); }), B("main", "閉じる", () => d.close())); d.replaceChildren(h, b); d.onclose = stay; d.showModal();
 }
 /* 右の持ち手で並べかえる */
 function drag(e, li, ul, i) {
@@ -49,7 +65,7 @@ function drag(e, li, ul, i) {
 function sheet(l, o = {}) {
   const w = E("div", "sheet"), u = E("ul", "list"); let n = 0; w.style.setProperty("--tape", o.tape || "var(--lime)");
   l.forEach((x, i) => { const s = isSong(x), r = E("li", "row" + (x === "MC" ? " mk" : x === "EN" ? " en" : "")), t = o.fix ? E("div", "t") : B("t", null, () => rowMenu(i)); if (s) n++; r.append(E("span", "n", s ? n : "")); t.append(title(x)); if (s && SONG[x] && SONG[x].m) t.append(E("small", null, SONG[x].m)); if (o.fix) t.style.alignContent = "center"; r.append(t);
-    if (o.mark) { const k = o.mark(x, n); if (k) { r.classList.add(...k.c); r.append(E("span", "tag" + (k.no ? " no" : ""), k.t)); } } else if (!o.fix) { const h = E("button", "h"); h.type = "button"; h.setAttribute("aria-label", title(x) + "を動かす"); h.onpointerdown = e => drag(e, r, u, i); h.onkeydown = e => { const k = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0; if (!k || i + k < 0 || i + k >= l.length) return; e.preventDefault(); const [q] = l.splice(i, 1); l.splice(i + k, 0, q); save(); render(); document.querySelectorAll(".row .h")[i + k].focus(); }; r.append(h); } u.append(r); });
+    if (o.mark) { const k = o.mark(x, n); if (k) { r.classList.add(...k.c); r.append(E("span", "tag" + (k.no ? " no" : ""), k.t)); } } else if (!o.fix) { const h = E("button", "h"); h.type = "button"; h.setAttribute("aria-label", title(x) + "を動かす"); h.onpointerdown = e => drag(e, r, u, i); h.onkeydown = e => { const k = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0; if (!k || i + k < 0 || i + k >= l.length) return; e.preventDefault(); const [q] = l.splice(i, 1); l.splice(i + k, 0, q); save(); render(); document.querySelectorAll(".row .h")[i + k].focus(); }; r.append(h); } if (!o.fix && fresh.includes(i)) r.classList.add("new"); u.append(r); });
   w.append(l.length ? u : E("div", "empty", "まだ曲がありません。「曲を入れる」を押して、曲を選んでください。")); return w;
 }
 /* 前のアリーナツアーとくらべる */
@@ -118,6 +134,8 @@ async function paint() {
 /* ---------- 画面の切り替え ---------- */
 const BACK = { start: "home", edit: "home", three: "home", spoil: "done", answer: "done", result: "done" };
 function render() { $("cnt").textContent = ""; const p = E("div"); p.append(...V[view]()); $("v").replaceChildren(p); $("home").hidden = view !== "home"; $("back").hidden = view === "home"; }
+/* 見ている位置を変えずに描き直す。入れたばかりの曲には色を付ける */
+function stay() { const y = seen; render(); scrollTo(0, y); fresh = []; }
 function go(v, d = 1) { view = v; $("toast").hidden = true; render(); scrollTo(0, 0); const h = $("v").querySelector("h1"); if (h) h.focus({ preventScroll: true }); if (!matchMedia("(prefers-reduced-motion:reduce)").matches) $("v").firstChild.animate([{ opacity: 0, transform: `translateX(${d * 22}px)` }, { opacity: 1, transform: "none" }], { duration: 200, easing: "cubic-bezier(.23,1,.32,1)" }); }
 $("back").onclick = () => go(view === "done" ? (cur.kind === "three" ? "three" : "edit") : BACK[view], -1); $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
 render();
