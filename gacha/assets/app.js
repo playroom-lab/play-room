@@ -17,6 +17,11 @@ const nums = n => Array.from({length:n}, (_, k) => String(k + 1).padStart(2, '0'
 // アー写編の写真（01〜18）は mazzel-gacha に入っている。ここではパフォ衣装編を足す
 const PERF = 'https://raw.githubusercontent.com/rikomuze/mazzel-best-visual-performance/main/images/';
 const PERF_MEMBER = ['13','14','15','16','17','18','01','02','03','04','05','06','07','08','09','10','11','19','20','21','22','23','24','25','26']; // 12枚目は使わない。新しい写真は必ず末尾に足す
+// 27番からは人によって写真がない衣装があるので、人ごとに書く。あとから届いた写真も、その人の列の末尾に足す（記録の番号を変えないため）
+const PERF_EXTRA = {
+  KAIRYU: ['27','28','29','30'], NAOYA: ['27','28','29','30'], RAN: ['27','28','29','30','31'], SEITO: ['27','28','29','30','31'],
+  RYUKI: ['27','28','29','30','31'], TAKUTO: ['27','28','29','30','31'], HAYATO: ['27','28','29','30'], EIKI: ['27','28','29','30']
+};
 const PERF_GROUP = nums(22); // 10〜22 は2026年の衣装。新しい写真は必ず末尾に足す
 const NAMES = ['KAIRYU','NAOYA','RAN','SEITO','RYUKI','TAKUTO','HAYATO','EIKI'];
 const MEMBERS = NAMES.map((name, i) => ({
@@ -25,7 +30,7 @@ const MEMBERS = NAMES.map((name, i) => ({
     ...nums(18).map(x => PRfast(`https://raw.githubusercontent.com/rikomuze/mazzel-gacha/main/photos/${name.toLowerCase()}/${x}.jpg`, 640)),
     PRlocal(`photos/${name.toLowerCase()}/19.jpg`, 640),  // このリポジトリ内の追加ショット
     // パフォ衣装編（最強9マスと同じ写真）。集めた記録は番号で保存しているので、必ず末尾に追加する
-    ...PERF_MEMBER.map(n => PRfast(`${PERF}${name.toLowerCase()}/${n}.png`, 640))
+    ...PERF_MEMBER.concat(PERF_EXTRA[name]).map(n => PRfast(`${PERF}${name.toLowerCase()}/${n}.png`, 640))
   ]
 }));
 MEMBERS.push({ id: 'mazzel-secret', name: 'MAZZEL 集合', order: 99, secret: true,
@@ -644,7 +649,7 @@ function renderSettings(el) {
     <div class="field"><label for="rate">シークレット排出率：<b id="rv">${roomDoc.secretRate}%</b></label><input type="range" id="rate" min="0" max="20" value="${roomDoc.secretRate}" ${owner ? '' : 'disabled'}></div>
     ${owner && mode === 'room' ? `<h2>開封所を作った人用</h2><div class="actions" style="justify-content:flex-start"><button class="btn ghost" id="resetAll">全員の開封記録をリセット</button></div>` : ''}
     ${mode === 'local' ? '<p class="hint">推しを変えると、ここから先の自引き判定が新しい推しになります。</p>' : ''}
-    <p class="hint">カードの写真は公式アーティスト写真です（各メンバー${NORMALS[0].shots.length}ショット、シークレットは集合写真${SECRETS[0].shots.length}ショット）。</p>`;
+    <p class="hint">カードの写真は公式アーティスト写真です（各メンバー${Math.min(...NORMALS.map(m => m.shots.length))}〜${Math.max(...NORMALS.map(m => m.shots.length))}ショット、シークレットは集合写真${SECRETS[0].shots.length}ショット）。</p>`;
   const q = s => el.querySelector(s);
   if (my && my.name) {
     if (q('#myname')) q('#myname').onchange = e => { const v = e.target.value.trim(); if (v) { my.name = v; saveMe(); renderTop(); } };

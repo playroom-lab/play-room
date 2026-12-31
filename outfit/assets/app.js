@@ -4,7 +4,7 @@
  *   箱推しモード:   各メンバー4衣装ずつ計32衣装 → 4択8問（1問に4人ちがうメンバー）→ 8衣装 → 決勝でTOP5
  * 写真: 最強9マスの「アー写編」と「パフォ衣装編」と同じ写真から、毎回ランダムに選ぶ
  *   アー写編  : mazzel-best-visual/images/<member>/01〜15.png ＋ new-20260918/<member>-1〜3.png
- *   パフォ衣装: mazzel-best-visual-performance/images/<member>/01〜11・13〜26.png（12枚目は使わない）
+ *   パフォ衣装: mazzel-best-visual-performance/images/<member>/01〜11・13〜31.png（12枚目は使わない）
  */
 (() => {
 'use strict';
@@ -21,8 +21,10 @@ const pad2 = n => String(n).padStart(2, '0');
 // 写真の候補（メンバー共通の番号）。'a..' はアー写編、'p..' はパフォ衣装編
 const POOL = [
   ...range(15).map(n => 'a' + pad2(n)), 'n1', 'n2', 'n3',
-  ...[26, 25, 24, 23, 22, 20, 21, 19, 13, 14, 15, 16, 17, 18, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n => 'p' + pad2(n))
+  ...[30, 31, 29, 28, 27, 26, 25, 24, 23, 22, 20, 21, 19, 13, 14, 15, 16, 17, 18, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n => 'p' + pad2(n))
 ];
+// 27番からは人によって写真がない衣装があるので、その人の分だけにしぼる（assets/costumes.js）
+const poolOf = m => POOL.filter(n => PRperfHas(m, n));
 const rawSrc = s => {
   const BV = 'https://raw.githubusercontent.com/rikomuze/mazzel-best-visual/main/images/';
   const PF = 'https://raw.githubusercontent.com/rikomuze/mazzel-best-visual-performance/main/images/';
@@ -56,7 +58,7 @@ function undo() { if (history.length) { S = history.pop(); render(); } }
 
 /* ---------- setup ---------- */
 function startMember(mid) {
-  const shots = shuffle(POOL).slice(0, SHOTS).map(n => ({ m: mid, n }));
+  const shots = shuffle(poolOf(mid)).slice(0, SHOTS).map(n => ({ m: mid, n }));
   const groups = [];
   for (let i = 0; i < shots.length; i += 4) groups.push(shots.slice(i, i + 4));
   go({ screen: 'prelim', mode: 'member', member: mid, groups, qi: 0, winners: [] }, false);
@@ -64,7 +66,7 @@ function startMember(mid) {
 function startBox() {
   // 各メンバーから4衣装ずつ。1問に4人ちがうメンバーが並ぶように、メンバー順を回して8組つくる。
   const order = shuffle(MEMBERS.map(m => m.id));
-  const pool = {}; order.forEach(m => { pool[m] = shuffle(POOL).slice(0, 4); });
+  const pool = {}; order.forEach(m => { pool[m] = shuffle(poolOf(m)).slice(0, 4); });
   const groups = [];
   for (let g = 0; g < 8; g++) {
     const grp = [0, 1, 2, 3].map(k => { const m = order[(g + k) % 8]; return { m, n: pool[m].pop() }; });
