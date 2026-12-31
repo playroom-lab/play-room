@@ -1,6 +1,6 @@
 /* PLAY ROOM 共通: 衣装名の名簿と、Xの投稿文の文字数
    PR_COSTUMES のキーは写真の番号。
-     p01〜p23 … パフォ衣装（mazzel-best-visual-performance/images/<member>/NN）
+     p01〜p31 … パフォ衣装（mazzel-best-visual-performance/images/<member>/NN）
      a01〜a15 … アー写（mazzel-best-visual/images/<member>/NN）
      n1〜n3   … アー写 NEW（mazzel-best-visual/images/new-20260918/<member>-N）
    full は正式な名前、short は投稿用の短い名前（数え方の合計16以内。なければ full を使う）。
@@ -11,7 +11,24 @@
    PRtweetFits(text, url) … 280以内に収まるか（余裕を4残して276で判定） */
 (function () {
   "use strict";
+  /* 27番からは、全員分がそろっていない衣装がある（31 は4人だけの企画）。写真がある人をここに書く。
+     ここにない番号は、全員分そろっている */
+  var PERF_WHO = {
+    31: ["seito", "ran", "ryuki", "takuto"]
+  };
+  /* PRperfHas("ran", 31 か "p31") … その人の写真があるか */
+  window.PRperfHas = function (member, key) {
+    var k = String(key), n = k[0] === "p" ? k.slice(1) : /^\d+$/.test(k) ? k : "";
+    var who = n && PERF_WHO[Number(n)];
+    return !who || who.indexOf(member) >= 0;
+  };
+
   window.PR_COSTUMES = {
+    "p31": { full: "今年イチバン聴いた歌 MJ企画", short: "MJ企画" },
+    "p30": { full: "今年イチバン聴いた歌", short: "今年イチバン" },
+    "p29": { full: "COUNTDOWN JAPAN 26/27", short: "CDJ26/27" },
+    "p28": { full: "ミュージックステーション SUPERLIVE 2026", short: "Mステ SUPERLIVE" },
+    "p27": { full: "Round 12", short: "Round 12" },
     "p26": { full: "ノンストップ！", short: "ノンストップ！" },
     "p25": { full: "THE MUSIC DAY 2026", short: "MUSIC DAY" },
     "p24": { full: "夜の音", short: "夜の音" },
