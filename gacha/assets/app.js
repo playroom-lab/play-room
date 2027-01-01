@@ -454,24 +454,8 @@ function tear(fromLink) {
    ?shogatsu=1 を付けると期間外でも見られる（確認用） */
 const NEWYEAR = { from: Date.parse('2027-01-01T00:00:00+09:00'), to: Date.parse('2027-01-04T00:00:00+09:00') };
 const isNewYear = () => (Date.now() >= NEWYEAR.from && Date.now() < NEWYEAR.to) || new URLSearchParams(location.search).get('shogatsu') === '1';
-const svg = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" fill="none" stroke="#282536" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${body}</svg>`;
-const NY_ART = {
-  // 門松
-  kado: [50, 66, svg(60, 80, `<path fill="#3f8f55" d="M8 50C2 40 4 30 9 24c1 8 5 12 8 16 0-7-1-12 2-18 4 8 6 16 5 26zM52 50c6-10 4-20-1-26-1 8-5 12-8 16 0-7 1-12-2-18-4 8-6 16-5 26z"/>
-    <path fill="#8fcf7a" d="M13 54V26l10-9v37zM37 54V26l10-9v37z"/><path fill="#a9de92" d="M24 54V13L36 3v51z"/><path d="M13 38h10M37 38h10M24 28h12M24 42h12"/>
-    <path fill="#e6c27a" d="M10 52h40l-3 24H13z"/><path stroke="#a8455f" stroke-width="4" d="M12 60h36M13 68h34"/>
-    <circle cx="16" cy="51" r="4.5" fill="#e4405f"/><circle cx="44" cy="51" r="4.5" fill="#fff"/><circle cx="30" cy="52" r="5" fill="#e4405f"/>`)],
-  // 羊（2027年は未年）
-  sheep: [60, 50, svg(72, 60, `<path stroke-width="5" d="M26 46v10M36 47v10M50 47v10M58 45v10"/>
-    <path fill="#fff" d="M24 44c-7 1-11-6-7-11-5-5-1-13 6-13 1-8 11-11 16-5 5-6 15-4 17 3 8-1 13 6 9 13 5 6 0 14-7 13-4 6-13 6-17 1-5 5-14 4-17-1z"/>
-    <path fill="#f3c9a8" d="M8 26c0-7 5-12 11-12s10 5 10 12-4 14-10 14S8 34 8 26z"/><path fill="#fff" d="M9 20c-3-4 1-9 5-7 2-5 9-4 10 0 4-1 6 4 3 7-5 3-13 3-18 0z"/>
-    <path fill="#f3c9a8" d="M8 25c-4-2-7 0-7 3 3 2 6 2 8 0zM29 25c4-2 7 0 7 3-3 2-6 2-8 0z"/>
-    <circle cx="15" cy="27" r="1.6" fill="#282536"/><circle cx="23" cy="27" r="1.6" fill="#282536"/><path d="M17 33q2 2 4 0"/><circle cx="11.500" cy="31.500" r="2" fill="#f79cb4" stroke="none"/><circle cx="26.500" cy="31.500" r="2" fill="#f79cb4" stroke="none"/>`)],
-  // 梅
-  ume: [28, 28, svg(40, 40, `<g fill="#e4405f"><circle cx="20" cy="10.500" r="7.500"/><circle cx="29.500" cy="17.500" r="7.500"/><circle cx="26" cy="28.500" r="7.500"/><circle cx="14" cy="28.500" r="7.500"/><circle cx="10.500" cy="17.500" r="7.500"/></g><circle cx="20" cy="20.500" r="7" fill="#e4405f" stroke="none"/><circle cx="20" cy="20.500" r="3.600" fill="#f6d463"/>`)],
-  // 扇
-  sensu: [50, 34, svg(72, 48, `<path fill="#d9a62e" d="M36 44 4 20C12 8 24 3 36 3s24 5 32 17z"/><path fill="#fff" stroke="none" d="M36 44 24 35c3-4 7-6 12-6s9 2 12 6z"/><circle cx="36" cy="17" r="8" fill="#e4405f" stroke="none"/><path d="M36 44 15 10M36 44 26 5M36 44V29M36 44 46 5M36 44 57 10"/>`)]
-};
+// 梅の花
+const UME = `<svg viewBox="0 0 40 40" width="100%" height="100%" fill="none" stroke="#282536" stroke-width="2.4" aria-hidden="true"><g fill="#e4405f"><circle cx="20" cy="10.500" r="7.500"/><circle cx="29.500" cy="17.500" r="7.500"/><circle cx="26" cy="28.500" r="7.500"/><circle cx="14" cy="28.500" r="7.500"/><circle cx="10.500" cy="17.500" r="7.500"/></g><circle cx="20" cy="20.500" r="7" fill="#e4405f" stroke="none"/><circle cx="20" cy="20.500" r="3.600" fill="#f6d463"/></svg>`;
 function newYearConfetti(host) {
   const box = document.createElement('div'); box.className = 'confetti newyear';
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -482,18 +466,15 @@ function newYearConfetti(host) {
     s.style.setProperty('--dx', rnd(-60, 60) + 'px');
     s.style.animationDuration = rnd(1.6, 2.8) + 's'; s.style.animationDelay = rnd(.45, 1.5) + 's'; box.appendChild(s);
   }
-  // 絵は大きいので、かたまらないように横の位置を等分してから少しずらす
-  const list = ['kado', 'sheep', 'ume', 'sensu', 'sheep', 'kado', 'ume', 'sheep', 'kado', 'sensu', 'sheep', 'ume', 'kado', 'sheep'];
-  const order = list.map((_, i) => i).sort(() => Math.random() - .5);
-  list.forEach((k, i) => {
-    const [w, h, art] = NY_ART[k], s = document.createElement('b'), z = rnd(.85, 1.15);
-    s.innerHTML = art; s.style.width = w * z + 'px'; s.style.height = h * z + 'px';
-    // 推しの顔に重ならないよう、真ん中は梅だけにして、大きい絵は左右に寄せる
-    const u = (i + rnd(.1, .9)) / list.length, pos = k === 'ume' ? u : u < .5 ? .05 + u * .46 : .95 - (1 - u) * .46;
-    s.style.left = `calc(${pos * 100}% - ${w / 2}px)`;
-    s.style.setProperty('--dx', rnd(-26, 26) + 'px'); s.style.setProperty('--r', (Math.random() < .5 ? -1 : 1) * rnd(10, 24) + 'deg');
-    s.style.animationDuration = rnd(2.8, 3.8) + 's'; s.style.animationDelay = .4 + order[i] * .12 + 's'; box.appendChild(s);
-  });
+  // 梅の花。かたまらないように横の位置を等分してから少しずらし、大きさはばらばらにする
+  const N = 22, order = Array.from({ length: N }, (_, i) => i).sort(() => Math.random() - .5);
+  for (let i = 0; i < N; i++) {
+    const s = document.createElement('b'), z = rnd(16, 34);
+    s.innerHTML = UME; s.style.width = s.style.height = z + 'px';
+    s.style.left = `calc(${(i + rnd(.1, .9)) / N * 100}% - ${z / 2}px)`;
+    s.style.setProperty('--dx', rnd(-26, 26) + 'px'); s.style.setProperty('--r', (Math.random() < .5 ? -1 : 1) * rnd(20, 60) + 'deg');
+    s.style.animationDuration = rnd(2.8, 3.8) + 's'; s.style.animationDelay = .4 + order[i] * .08 + 's'; box.appendChild(s);
+  }
   host.appendChild(box); setTimeout(() => box.remove(), 6200);
 }
 function confetti(host) {
