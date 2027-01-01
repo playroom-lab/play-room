@@ -467,13 +467,13 @@ function newYearConfetti(host) {
     s.style.animationDuration = rnd(1.6, 2.8) + 's'; s.style.animationDelay = rnd(.45, 1.5) + 's'; box.appendChild(s);
   }
   // 梅の花。かたまらないように横の位置を等分してから少しずらし、大きさはばらばらにする
-  const N = 22, order = Array.from({ length: N }, (_, i) => i).sort(() => Math.random() - .5);
+  const N = 9, order = Array.from({ length: N }, (_, i) => i).sort(() => Math.random() - .5);
   for (let i = 0; i < N; i++) {
     const s = document.createElement('b'), z = rnd(16, 34);
     s.innerHTML = UME; s.style.width = s.style.height = z + 'px';
     s.style.left = `calc(${(i + rnd(.1, .9)) / N * 100}% - ${z / 2}px)`;
     s.style.setProperty('--dx', rnd(-26, 26) + 'px'); s.style.setProperty('--r', (Math.random() < .5 ? -1 : 1) * rnd(20, 60) + 'deg');
-    s.style.animationDuration = rnd(2.8, 3.8) + 's'; s.style.animationDelay = .4 + order[i] * .08 + 's'; box.appendChild(s);
+    s.style.animationDuration = rnd(2.8, 3.8) + 's'; s.style.animationDelay = .4 + order[i] * .2 + 's'; box.appendChild(s);
   }
   host.appendChild(box); setTimeout(() => box.remove(), 6200);
 }
