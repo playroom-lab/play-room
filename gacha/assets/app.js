@@ -396,7 +396,8 @@ function renderStage() {
       <div class="note">${esc(view.note)}</div>
       <div class="actions">${q > 0 ? `<button class="btn" data-act="next">次の袋へ（残り${q}）</button>` :
         `<p class="note">手持ちの袋をすべて開封しました</p><button class="btn" data-act="restock">新しい袋をもらう</button><span class="break" aria-hidden="true"></span><a class="btn ghost oddslink" href="../odds/">ランダムの確率を調べてみる</a>`}</div>
-      <button class="linkbtn" data-act="sharecard">このカードを画像で保存・シェア</button>`;
+      <button class="linkbtn" data-act="sharecard">このカードを画像で保存・シェア</button>
+      <button class="linkbtn" data-act="sharecoll">コレクションを画像でシェア</button>`;
   } else if (q > 0) {
     html += `<div class="queue">未開封 ${q}袋</div><div class="slot">${packHTML(false)}</div>
       <div class="note" style="margin-top:0">切り取り線を指で右へなぞると開きます</div>
@@ -540,6 +541,7 @@ function doAct(act) {
     case 'start': view.inviting = false; toStage(); break;
     case 'tear': tear(true); return;
     case 'sharecard': shareCard(); return;
+    case 'sharecoll': shareCollection(); return;
     default: return;
   }
   renderAll();
@@ -609,10 +611,114 @@ function renderPanel() {
         return c ? `<button class="mini" data-open="${esc(id)}" data-mem="${m.id}" aria-label="${esc(p.name)}の${esc(m.name)}のカードを見る"><span class="in"><img src="${esc(PRthumb(src))}" alt="" loading="lazy"></span>
           <span class="sh">${g.length}/${m.shots.length}</span>
           ${p.oshi === m.id ? '<span class="star">推し</span>' : ''}<span class="cnt">×${c}</span></button>`
-        : `<div class="mini none" title="${esc(m.name)}">?</div>`; }).join('')}</div></div>`; }).join('')
+        : `<div class="mini none" title="${esc(m.name)}">?</div>`; }).join('')}</div>${id === me && shotCount(p) ? `<div class="coll-share"><button class="btn" data-coll-share>コレクションを画像でシェア</button><p class="hint">メンバーの写真を押すと、1人分だけでもシェアできます。</p></div>` : ''}</div>`; }).join('')
       : '<p class="hint">参加した人のコレクションがここに並びます。</p>';
+    el.querySelectorAll('[data-coll-share]').forEach(b => b.onclick = shareCollection);
     el.querySelectorAll('[data-open]').forEach(btn => btn.onclick = () => openCards(btn.dataset.open, btn.dataset.mem));
   } else renderSettings(el);
+}
+
+/* ---------- コレクションを画像に ----------
+   全体（8人＋シークレットを1枚に）と、1人分（集めた写真を全部並べる）の2種類。自分の分だけシェアできる。
+   開封所の名前・ニックネームは画像にも投稿文にも入れない */
+const SHARE_URL = 'https://playroom-lab.github.io/play-room/gacha/';
+function loadImg(src) {
+  return new Promise(res => {
+    const i = new Image(); i.crossOrigin = 'anonymous'; let retried = false;
+    i.onload = () => res(i);
+    i.onerror = () => { const o = PRorig(src); if (!retried && o && o !== src) { retried = true; i.src = o; } else res(null); };
+    i.src = src;
+  });
+}
+/* 枠いっぱいに切り抜いて描く。top は上下のどこを残すか（0=上、.5=真ん中） */
+function drawCover(x, img, dx, dy, dw, dh, top) {
+  const r = Math.max(dw / img.width, dh / img.height), sw = dw / r, sh = dh / r;
+  x.drawImage(img, (img.width - sw) / 2, (img.height - sh) * top, sw, sh, dx, dy, dw, dh);
+}
+async function collCanvas(title, got, total, sub) {
+  const G = '"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
+  try { await Promise.all([900, 700].map(w => document.fonts.load(`${w} 40px "Zen Kaku Gothic New"`, title + sub + '種集めた'))); } catch (e) {}
+  const W = 1080, Hh = 1440, c = document.createElement('canvas'); c.width = W; c.height = Hh;
+  const x = c.getContext('2d'), full = got >= total;
+  x.fillStyle = full ? '#ffd5df' : '#f7f5ed'; x.fillRect(0, 0, W, Hh);
+  x.fillStyle = 'rgba(40,37,54,.07)';
+  for (let yy = 12; yy < Hh; yy += 30) for (let xx = 12; xx < W; xx += 30) { x.beginPath(); x.arc(xx, yy, 1.6, 0, 7); x.fill(); }
+  x.fillStyle = '#282536'; x.textAlign = 'left'; x.font = `900 52px ${G}`; x.fillText(title, 50, 92);
+  x.fillStyle = '#625f6d'; x.font = `700 28px ${G}`; x.fillText(sub, 50, 142);
+  // 集めた数
+  x.textAlign = 'right'; x.fillStyle = '#625f6d'; x.font = `700 34px ${G}`;
+  const t = ` / ${total}種`; x.fillText(t, W - 50, 92); const tw = x.measureText(t).width;
+  x.fillStyle = '#282536'; x.font = `900 72px ${G}`; x.fillText(String(got), W - 50 - tw, 92);
+  if (full) { x.fillStyle = '#a8455f'; x.font = `900 30px ${G}`; x.fillText('コンプリート！', W - 50, 142); }
+  bar(x, 50, 168, W - 100, 18, got / total);
+  // フッター
+  x.textAlign = 'left'; x.fillStyle = '#282536'; x.font = `700 28px ${G}`; x.fillText('推しガチャ開封所 ・ PLAY ROOM', 50, Hh - 38);
+  const d = new Date(); x.textAlign = 'right'; x.font = `500 26px ${G}`;
+  x.fillText(`${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`, W - 50, Hh - 38);
+  return { c, x, G, top: 216, bottom: Hh - 92, left: 50, width: W - 100, blob: () => new Promise((ok, ng) => c.toBlob(b => b ? ok(b) : ng(new Error('blob')), 'image/png')) };
+}
+function bar(x, bx, by, w, h, rate) {
+  x.fillStyle = '#fff'; x.fillRect(bx, by, w, h);
+  x.fillStyle = '#f08fab'; x.fillRect(bx, by, rate > 0 ? Math.max(h / 2, w * Math.min(1, rate)) : 0, h);
+  x.strokeStyle = '#282536'; x.lineWidth = 2.5; x.strokeRect(bx, by, w, h);
+}
+/* 全体：3×3。写真はその人の、いちばん番号の新しい持っている写真 */
+async function drawCollection(p) {
+  const o = M(p.oshi), k = await collCanvas('わたしのコレクション', shotCount(p), SHOT_TOTAL, `${o ? o.name + '推し ・ ' : ''}${p.pulls}袋 ・ 自引き${p.hits}回`);
+  const { x, G } = k, gap = 22, cw = (k.width - gap * 2) / 3, ch = (k.bottom - k.top - gap * 2) / 3;
+  const imgs = await Promise.all(MEMBERS.map(m => { const g = got(p, m.id); return g.length && m.shots[g[g.length - 1]] ? loadImg(m.shots[g[g.length - 1]]) : null; }));
+  MEMBERS.forEach((m, i) => {
+    const bx = k.left + i % 3 * (cw + gap), by = k.top + (i / 3 | 0) * (ch + gap), n = got(p, m.id).length, oshi = m.id === p.oshi;
+    x.fillStyle = '#282536'; x.fillRect(bx + 6, by + 7, cw, ch);
+    x.fillStyle = oshi ? '#ffd5df' : '#fff'; x.fillRect(bx, by, cw, ch); x.strokeStyle = '#282536'; x.lineWidth = 2.5; x.strokeRect(bx, by, cw, ch);
+    const px = bx + 11, py = by + 11, pw = cw - 22, ph = ch - 96;
+    x.fillStyle = m.secret && n ? '#1b2033' : '#ece8df'; x.fillRect(px, py, pw, ph);
+    const im = imgs[i];
+    if (im && m.secret) { const r = Math.min(pw / im.width, ph / im.height); x.drawImage(im, px + (pw - im.width * r) / 2, py + (ph - im.height * r) / 2, im.width * r, im.height * r); }
+    else if (im) drawCover(x, im, px, py, pw, ph, .12);
+    else if (!n) { x.fillStyle = '#b9b3c0'; x.textAlign = 'center'; x.font = `900 90px ${G}`; x.fillText('?', px + pw / 2, py + ph / 2 + 32); }
+    if (oshi) { x.fillStyle = '#282536'; x.fillRect(px, py, 74, 38); x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = `900 23px ${G}`; x.fillText('推し', px + 37, py + 27); }
+    x.fillStyle = '#282536'; x.textAlign = 'left'; x.font = `900 ${m.secret ? 26 : 30}px ${G}`; x.fillText(m.secret ? 'シークレット' : m.name, px, by + ch - 45);
+    x.textAlign = 'right'; x.fillStyle = '#625f6d'; x.font = `700 25px ${G}`; x.fillText(`${n}/${m.shots.length}`, px + pw, by + ch - 45);
+    bar(x, px, by + ch - 29, pw, 13, n / m.shots.length);
+  });
+  return k.blob();
+}
+/* 1人分：持っている写真は絵で、まだの写真は番号だけ。枚数が増えても1枚に収まるように列の数を決める */
+async function drawAlbum(p, m) {
+  const g = got(p, m.id).filter(n => n < m.shots.length), N = m.shots.length;
+  const k = await collCanvas(m.secret ? 'シークレット' : `${m.name}のコレクション`, g.length, N, m.secret ? 'MAZZEL 集合写真' : m.id === p.oshi ? '推し' : 'MAZZEL');
+  const { x, G } = k, gap = 9, H = k.bottom - k.top, ratio = m.secret ? 9 / 14 : 4 / 3;
+  let cols = 3, cw, ch, rows;
+  for (; ; cols++) { cw = (k.width - gap * (cols - 1)) / cols; ch = cw * ratio; rows = Math.ceil(N / cols); if (rows * (ch + gap) - gap <= H || cols > 20) break; }
+  const y0 = k.top + (H - (rows * (ch + gap) - gap)) / 2;
+  const imgs = new Map(await Promise.all(g.map(async n => [n, await loadImg(PRthumb(m.shots[n]))])));
+  for (let n = 0; n < N; n++) {
+    const bx = k.left + n % cols * (cw + gap), by = y0 + (n / cols | 0) * (ch + gap), im = imgs.get(n), has = g.includes(n);
+    x.fillStyle = has ? '#fff' : 'rgba(40,37,54,.07)'; x.fillRect(bx, by, cw, ch);
+    if (im) drawCover(x, im, bx, by, cw, ch, m.secret ? .5 : .15);
+    if (!im) { x.fillStyle = has ? '#282536' : '#aaa4b2'; x.textAlign = 'center'; x.font = `700 30px ${G}`; x.fillText(String(n + 1).padStart(2, '0'), bx + cw / 2, by + ch / 2 + 11); }
+    x.strokeStyle = has ? '#282536' : 'rgba(40,37,54,.22)'; x.lineWidth = 2; x.strokeRect(bx, by, cw, ch);
+  }
+  return k.blob();
+}
+function shareCollection() {
+  const p = mine(); if (!p || !window.PRshare) return;
+  const n = shotCount(p); if (!n) { toast('袋を開けると、コレクションをシェアできます'); return; }
+  const o = M(p.oshi);
+  PRshare.open({
+    make: () => drawCollection(p), name: 'oshi-gacha-collection.png', title: '推しガチャのコレクション',
+    text: `推しガチャのコレクション、${n}/${SHOT_TOTAL}種集まりました！${o ? `${o.name}は${got(p, o.id).length}/${o.shots.length}種` : ''} #推しガチャ開封所 #PLAYROOM`, url: SHARE_URL
+  });
+}
+function shareAlbum(mid) {
+  const p = mine(), m = M(mid); if (!p || !m || !window.PRshare) return;
+  const n = got(p, m.id).length, who = m.secret ? 'シークレット' : m.name, d = $('cardsDlg');
+  if (d && d.open) d.close(); // ダイアログは必ずいちばん手前に出るので、閉じてからシェアの画面を開く
+  PRshare.open({
+    make: () => drawAlbum(p, m), name: `oshi-gacha-${m.secret ? 'secret' : m.name.toLowerCase()}-collection.png`, title: `${who}のコレクション`,
+    text: (n >= m.shots.length ? `推しガチャで${who}の写真を全${n}種コンプリートしました！` : `推しガチャの${who}コレクション、${n}/${m.shots.length}種集まりました！`) + ' #推しガチャ開封所 #PLAYROOM', url: SHARE_URL
+  });
 }
 
 /* ---------- card list modal ---------- */
@@ -641,11 +747,13 @@ function renderCards() {
       <button class="dlg-x" id="dlgClose" aria-label="閉じる"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
     </div>
     ${pick !== null ? `<figure class="dlg-big"><img src="${esc(PRfull(m.shots[pick]))}" alt="${esc(m.name)}の写真 No.${pick + 1}"><figcaption>No.${String(pick + 1).padStart(2, '0')}</figcaption></figure>` : ''}
+    ${dlgState.pid === me && g.length ? `<div class="coll-share"><button class="btn" id="dlgShare">${m.secret ? 'シークレット' : esc(m.name)}のコレクションをシェア</button></div>` : ''}
     <div class="dlg-grid">${m.shots.map((src, k) => g.includes(k)
       ? `<button class="dlg-cell ${k === pick ? 'on' : ''}" data-k="${k}" aria-label="No.${k + 1}を大きく見る"><img src="${esc(PRthumb(src))}" alt="" loading="lazy"><span>${String(k + 1).padStart(2, '0')}</span></button>`
       : `<div class="dlg-cell none"><span>${String(k + 1).padStart(2, '0')}</span>?</div>`).join('')}
     </div>`;
   $('dlgClose').onclick = () => d.close();
+  if ($('dlgShare')) $('dlgShare').onclick = () => shareAlbum(m.id);
   d.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { dlgState.pick = +b.dataset.k; renderCards(); d.scrollTo({ top: 0, behavior: 'smooth' }); });
 }
 const shotCount = p => MEMBERS.reduce((s, m) => s + got(p, m.id).length, 0);
