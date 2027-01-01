@@ -16,12 +16,15 @@ const nums = n => Array.from({length:n}, (_, k) => String(k + 1).padStart(2, '0'
 /* ---------- members (static) ---------- */
 // アー写編の写真（01〜18）は mazzel-gacha に入っている。ここではパフォ衣装編を足す
 const PERF = 'https://raw.githubusercontent.com/rikomuze/mazzel-best-visual-performance/main/images/';
+const ART = 'https://raw.githubusercontent.com/rikomuze/mazzel-best-visual/main/images/';
 const PERF_MEMBER = ['13','14','15','16','17','18','01','02','03','04','05','06','07','08','09','10','11','19','20','21','22','23','24','25','26']; // 12枚目は使わない。新しい写真は必ず末尾に足す
-// 27番からは人によって写真がない衣装があるので、人ごとに書く。あとから届いた写真も、その人の列の末尾に足す（記録の番号を変えないため）
+// 27番からは人によって写真がない衣装があるので、人ごとに書く。新しい写真はここではなく、下の LATER の末尾に足す（記録の番号を変えないため）
 const PERF_EXTRA = {
   KAIRYU: ['27','28','29','30'], NAOYA: ['27','28','29','30'], RAN: ['27','28','29','30','31'], SEITO: ['27','28','29','30','31'],
   RYUKI: ['27','28','29','30','31'], TAKUTO: ['27','28','29','30','31'], HAYATO: ['27','28','29','30'], EIKI: ['27','28','29','30']
 };
+// ここから先は、アー写もパフォ衣装も届いた順に末尾へ足す（全メンバー共通。上の列に足すと記録の番号がずれる）
+const LATER = [name => `${ART}${name}/16.png`]; // 2027年の袴のアー写
 const PERF_GROUP = nums(22); // 10〜22 は2026年の衣装。新しい写真は必ず末尾に足す
 const NAMES = ['KAIRYU','NAOYA','RAN','SEITO','RYUKI','TAKUTO','HAYATO','EIKI'];
 const MEMBERS = NAMES.map((name, i) => ({
@@ -30,7 +33,8 @@ const MEMBERS = NAMES.map((name, i) => ({
     ...nums(18).map(x => PRfast(`https://raw.githubusercontent.com/rikomuze/mazzel-gacha/main/photos/${name.toLowerCase()}/${x}.jpg`, 640)),
     PRlocal(`photos/${name.toLowerCase()}/19.jpg`, 640),  // このリポジトリ内の追加ショット
     // パフォ衣装編（最強9マスと同じ写真）。集めた記録は番号で保存しているので、必ず末尾に追加する
-    ...PERF_MEMBER.concat(PERF_EXTRA[name]).map(n => PRfast(`${PERF}${name.toLowerCase()}/${n}.png`, 640))
+    ...PERF_MEMBER.concat(PERF_EXTRA[name]).map(n => PRfast(`${PERF}${name.toLowerCase()}/${n}.png`, 640)),
+    ...LATER.map(f => PRfast(f(name.toLowerCase()), 640))
   ]
 }));
 MEMBERS.push({ id: 'mazzel-secret', name: 'MAZZEL 集合', order: 99, secret: true,
@@ -198,6 +202,15 @@ function announce(next) {
 // 推しが出たときに、カードの後ろに出すオーロラの光ときらめき
 const GLITTER = '<span class="aura" aria-hidden="true"></span><span class="glints" aria-hidden="true"><i style="left:-34%;top:8%;--s:33px;animation-delay:0.50s"></i><i style="left:118%;top:2%;--s:24px;animation-delay:0.80s"></i><i style="left:-22%;top:52%;--s:18px;animation-delay:1.30s"></i><i style="left:124%;top:40%;--s:36px;animation-delay:0.65s"></i><i style="left:-40%;top:86%;--s:27px;animation-delay:1.00s"></i><i style="left:112%;top:92%;--s:21px;animation-delay:1.45s"></i><i style="left:10%;top:-14%;--s:21px;animation-delay:1.10s"></i><i style="left:78%;top:-12%;--s:30px;animation-delay:0.55s"></i><i style="left:30%;top:108%;--s:18px;animation-delay:1.60s"></i><i style="left:88%;top:106%;--s:27px;animation-delay:0.90s"></i><i style="left:-12%;top:28%;--s:15px;animation-delay:1.80s"></i><i style="left:132%;top:68%;--s:16px;animation-delay:1.20s"></i><i style="left:-30%;top:-4%;--s:14px;animation-delay:1.50s"></i><i style="left:104%;top:-16%;--s:15px;animation-delay:1.70s"></i></span>';
 let forceOshi = location.hash === '#oshi';
+/* 引いたメンバーの中で、どの写真が出るか。まだ持っていない写真は NEW_WEIGHT 倍出やすい。
+   どのメンバーが出るか（draw）の確率には影響しない */
+const NEW_WEIGHT = 2;
+function drawShot(m, had) {
+  const w = m.shots.map((_, k) => had.includes(k) ? 1 : NEW_WEIGHT);
+  let r = Math.random() * w.reduce((a, b) => a + b, 0);
+  for (let k = 0; k < w.length; k++) if ((r -= w[k]) < 0) return k;
+  return w.length - 1;
+}
 function draw() {
   if (forceOshi && mine() && M(mine().oshi)) { forceOshi = false; history.replaceState(null, '', location.pathname + location.search); return M(mine().oshi); }
   const pool = (SECRETS.length && Math.random() * 100 < roomDoc.secretRate) ? SECRETS : NORMALS;
@@ -414,7 +427,7 @@ function tear(fromLink) {
   const pack = $('pack'), p = mine();
   if (!pack || tearing || !p || p.queue <= 0) return;
   if (fromLink && Date.now() < tearLockUntil) return; // 袋をもらった直後の二度押しだけ無視（なぞる操作は止めない）
-  const m = draw(), k = Math.floor(Math.random() * m.shots.length), had = got(p, m.id), isNew = !had.includes(k);
+  const m = draw(), had = got(p, m.id), k = drawShot(m, had), isNew = !had.includes(k);
   tearing = true;
   const willHit = p.oshi === m.id;
   // 推しのときは、袋が光って震える「溜め」を入れてから開く
