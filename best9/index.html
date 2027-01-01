@@ -12,7 +12,7 @@
   <meta property="og:title" content="最強9マス アー写｜PLAY ROOM">
   <meta property="og:description" content="画像から好きなアーティストショットを選んでベストビジュを作れます">
   <meta property="og:url" content="https://playroom-lab.github.io/play-room/best9/">
-  <meta property="og:image" content="https://playroom-lab.github.io/play-room/assets/ogp/best9.png?v=20270101">
+  <meta property="og:image" content="https://playroom-lab.github.io/play-room/assets/ogp/best9.png?v=20270101b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -203,7 +203,7 @@ var imageCounts = {
 };
 
 /* ---------- 状態 ---------- */
-var selection = cells.map(function(){ return 16; }); // メンバーも集合も、いちばん新しい16枚目を初期表示
+var selection = cells.map(function(cell){ return cell.member === "group" ? 17 : 16; }); // いちばん新しい2027年の袴を初期表示
 var currentCellIndex = null;
 var lastFocused = null;
 
@@ -256,7 +256,7 @@ function objectPositionFor(choice) {
 function choicesFor(member) {
   var existing = [15];
   for (var i = 1; i <= 14; i++) existing.push(i);
-  if (member === "group") return [16].concat(existing);
+  if (member === "group") return [17, 16].concat(existing);   // 17 は2027年の袴の集合
   return [16, "new3", "new2", "new1"].concat(existing);   // 16 は2027年の袴のアー写。いちばん新しいので先頭
 }
 /* 軽量化: サイト内の WebP 版(../assets/fast-img.js)で読む。失敗したら元画像に自動で戻る */

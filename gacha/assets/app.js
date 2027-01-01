@@ -25,7 +25,8 @@ const PERF_EXTRA = {
 };
 // ここから先は、アー写もパフォ衣装も届いた順に末尾へ足す（全メンバー共通。上の列に足すと記録の番号がずれる）
 const LATER = [name => `${ART}${name}/16.png`]; // 2027年の袴のアー写
-const PERF_GROUP = nums(22); // 10〜22 は2026年の衣装。新しい写真は必ず末尾に足す
+const PERF_GROUP = nums(22); // 10〜22 は2026年の衣装
+const LATER_GROUP = [`${ART}group/17.png`]; // 2027年の袴。集合の新しい写真は、ここの末尾に足す
 const NAMES = ['KAIRYU','NAOYA','RAN','SEITO','RYUKI','TAKUTO','HAYATO','EIKI'];
 const MEMBERS = NAMES.map((name, i) => ({
   id: 'mazzel-' + name.toLowerCase(), name, order: i, secret: false,
@@ -40,7 +41,8 @@ const MEMBERS = NAMES.map((name, i) => ({
 MEMBERS.push({ id: 'mazzel-secret', name: 'MAZZEL 集合', order: 99, secret: true,
   shots: [
     ...nums(16).map(x => PRfast(`https://raw.githubusercontent.com/rikomuze/mazzel-gacha/main/photos/group/${x}.jpg`, 640)),
-    ...PERF_GROUP.map(x => PRfast(`${PERF}group/${x}.png`, 640))
+    ...PERF_GROUP.map(x => PRfast(`${PERF}group/${x}.png`, 640)),
+    ...LATER_GROUP.map(f => PRfast(f, 640))
   ] });
 const M = id => MEMBERS.find(m => m.id === id);
 /* 画面を切り替えたときの位置合わせ。ページの先頭(0)までは戻さず、開封スペースの上端で止める。
